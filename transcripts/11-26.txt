@@ -2023,4 +2023,113 @@ zsh: command not found: uitgrep
 [1m[7m%[27m[1m[0m                                                                                  [0m[27m[24m[J(base) jingwenlu@MacBook-Pro Deep-Learning-System_Agent-Harness-Ablation-Study % [K[?2004h[7ma[7mw[7mk 'prev=="" && $0=="" {print NR": DOUBLE BLANK"} {prev=$0}' evidence/conditions_d[7mu[7mmp.txt[27m[K[A[A[74C[27maw[27mk[27m [27m'[27mp[27mr[27me[27mv[27m=[27m=[27m"[27m"[27m [27m&[27m&[27m [27m$[27m0[27m=[27m=[27m"[27m"[27m [27m{[27mp[27mr[27mi[27mn[27mt[27m [27mN[27mR[27m"[27m:[27m [27mD[27mO[27mU[27mB[27mL[27mE[27m [27mB[27mL[27mA[27mN[27mK[27m"[27m}[27m [27m{[27mp[27mr[27me[27mv[27m=[27m$[27m0[27m}[27m'[27m [27me[27mv[27mi[27md[27me[27mn[27mc[27me[27m/[27mc[27mo[27mn[27md[27mi[27mt[27mi[27mo[27mn[27ms[27m_[27mdu[27mm[27mp[27m.[27mt[27mx[27mt[?2004l
 [1m[7m%[27m[1m[0m                                                                                  [0m[27m[24m[J(base) jingwenlu@MacBook-Pro Deep-Learning-System_Agent-Harness-Ablation-Study % [K[?2004hq [Kuuit u [K[A[81C[K[1B[K[A[81Cq [Kuuit[?2004l
 zsh: command not found: quit
-[1m[7m%[27m[1m[0m                                                                                  [0m[27m[24m[J(base) jingwenlu@MacBook-Pro Deep-Learning-System_Agent-Harness-Ablation-Study % [K[?2004h
+[1m[7m%[27m[1m[0m                                                                                  [0m[27m[24m[J(base) jingwenlu@MacBook-Pro Deep-Learning-System_Agent-Harness-Ablation-Study % [K[?2004h[7mc[7md[7m "$PROJ"[27m[K
+[K
+[7mecho "=== S3 freeze ==="[27m[K
+[7mgit log --oneline -5[27m[K
+[7mls -l evidence/predictions-commit.txt 2>/dev/null || echo "MISSING predictions-com[7mm[7mit.txt"[27m[K
+[7mgrep -c 'P7' predictions.md[27m[K
+[K
+[7mecho; echo "=== working tree clean? ==="[27m[K
+[7mgit status --short[27m[K
+[K
+[7mecho; echo "=== required files ==="[27m[K
+[7mfor f in SPEC.md predictions.md prompts.jsonl persona.txt harness.py \[27m[K
+[7m         run_experiment.py scrub_evidence.sh .env.example .gitignore; do[27m[K
+[7m  [ -f "$f" ] && echo "ok   $f" || echo "MISS $f"[27m[K
+[7mdone[27m[K
+[K
+[7mecho; echo "=== evidence ==="[27m[K
+[7mls -1 evidence/[27m[K
+[K
+[7mecho; echo "=== gitignore sanity ==="[27m[K
+[7mgrep -n 'stub\|\.env\|debug' .gitignore[27m[K
+[K
+[7mecho; echo "=== no secrets tracked ==="[27m[K
+[7mgit ls-files | grep -E '^\.env$' && echo "DANGER: .env tracked" || echo "ok: .env [7mn[7mot tracked"[27m[K[26A[69C[27mcd[27m [27m"[27m$[27mP[27mR[27mO[27mJ[27m"[2B[27me[27mc[27mh[27mo[27m [27m"[27m=[27m=[27m=[27m [27mS[27m3[27m [27mf[27mr[27me[27me[27mz[27me[27m [27m=[27m=[27m=[27m"[1B[27mg[27mi[27mt[27m [27ml[27mo[27mg[27m [27m-[27m-[27mo[27mn[27me[27ml[27mi[27mn[27me[27m [27m-[27m5[1B[27ml[27ms[27m [27m-[27ml[27m [27me[27mv[27mi[27md[27me[27mn[27mc[27me[27m/[27mp[27mr[27me[27md[27mi[27mc[27mt[27mi[27mo[27mn[27ms[27m-[27mc[27mo[27mm[27mm[27mi[27mt[27m.[27mt[27mx[27mt[27m [27m2[27m>[27m/[27md[27me[27mv[27m/[27mn[27mu[27ml[27ml[27m [27m|[27m|[27m [27me[27mc[27mh[27mo[27m [27m"[27mM[27mI[27mS[27mS[27mI[27mN[27mG[27m [27mp[27mr[27me[27md[27mi[27mc[27mt[27mi[27mo[27mn[27ms[27m-[27mc[27mo[27mmm[27mi[27mt[27m.[27mt[27mx[27mt[27m"[1B[27mg[27mr[27me[27mp[27m [27m-[27mc[27m [27m'[27mP[27m7[27m'[27m [27mp[27mr[27me[27md[27mi[27mc[27mt[27mi[27mo[27mn[27ms[27m.[27mm[27md[2B[27me[27mc[27mh[27mo[27m;[27m [27me[27mc[27mh[27mo[27m [27m"[27m=[27m=[27m=[27m [27mw[27mo[27mr[27mk[27mi[27mn[27mg[27m [27mt[27mr[27me[27me[27m [27mc[27ml[27me[27ma[27mn[27m?[27m [27m=[27m=[27m=[27m"[1B[27mg[27mi[27mt[27m [27ms[27mt[27ma[27mt[27mu[27ms[27m [27m-[27m-[27ms[27mh[27mo[27mr[27mt[2B[27me[27mc[27mh[27mo[27m;[27m [27me[27mc[27mh[27mo[27m [27m"[27m=[27m=[27m=[27m [27mr[27me[27mq[27mu[27mi[27mr[27me[27md[27m [27mf[27mi[27ml[27me[27ms[27m [27m=[27m=[27m=[27m"[1B[27mf[27mo[27mr[27m [27mf[27m [27mi[27mn[27m [27mS[27mP[27mE[27mC[27m.[27mm[27md[27m [27mp[27mr[27me[27md[27mi[27mc[27mt[27mi[27mo[27mn[27ms[27m.[27mm[27md[27m [27mp[27mr[27mo[27mm[27mp[27mt[27ms[27m.[27mj[27ms[27mo[27mn[27ml[27m [27mp[27me[27mr[27ms[27mo[27mn[27ma[27m.[27mt[27mx[27mt[27m [27mh[27ma[27mr[27mn[27me[27ms[27ms[27m.[27mp[27my[27m [27m\[1B[72P[9Crun_experiment.py scrub_evidence.sh .env.example .gitignore; do[K[1B[27m [27m [27m[[27m [27m-[27mf[27m [27m"[27m$[27mf[27m"[27m [27m][27m [27m&[27m&[27m [27me[27mc[27mh[27mo[27m [27m"[27mo[27mk[27m [27m [27m [27m$[27mf[27m"[27m [27m|[27m|[27m [27me[27mc[27mh[27mo[27m [27m"[27mM[27mI[27mS[27mS[27m [27m$[27mf[27m"[1B[27md[27mo[27mn[27me[2B[27me[27mc[27mh[27mo[27m;[27m [27me[27mc[27mh[27mo[27m [27m"[27m=[27m=[27m=[27m [27me[27mv[27mi[27md[27me[27mn[27mc[27me[27m [27m=[27m=[27m=[27m"[1B[27ml[27ms[27m [27m-[27m1[27m [27me[27mv[27mi[27md[27me[27mn[27mc[27me[27m/[2B[27me[27mc[27mh[27mo[27m;[27m [27me[27mc[27mh[27mo[27m [27m"[27m=[27m=[27m=[27m [27mg[27mi[27mt[27mi[27mg[27mn[27mo[27mr[27me[27m [27ms[27ma[27mn[27mi[27mt[27my[27m [27m=[27m=[27m=[27m"[1B[27mg[27mr[27me[27mp[27m [27m-[27mn[27m [27m'[27ms[27mt[27mu[27mb[27m\[27m|[27m\[27m.[27me[27mn[27mv[27m\[27m|[27md[27me[27mb[27mu[27mg[27m'[27m [27m.[27mg[27mi[27mt[27mi[27mg[27mn[27mo[27mr[27me[2B[27me[27mc[27mh[27mo[27m;[27m [27me[27mc[27mh[27mo[27m [27m"[27m=[27m=[27m=[27m [27mn[27mo[27m [27ms[27me[27mc[27mr[27me[27mt[27ms[27m [27mt[27mr[27ma[27mc[27mk[27me[27md[27m [27m=[27m=[27m=[27m"[1B[27mg[27mi[27mt[27m [27ml[27ms[27m-[27mf[27mi[27ml[27me[27ms[27m [27m|[27m [27mg[27mr[27me[27mp[27m [27m-[27mE[27m [27m'[27m^[27m\[27m.[27me[27mn[27mv[27m$[27m'[27m [27m&[27m&[27m [27me[27mc[27mh[27mo[27m [27m"[27mD[27mA[27mN[27mG[27mE[27mR[27m:[27m [27m.[27me[27mn[27mv[27m [27mt[27mr[27ma[27mc[27mk[27me[27md[27m"[27m [27m|[27m|[27m [27me[27mc[27mh[27mo[27m [27m"[27mo[27mk[27m:[27m [27m.[27me[27mn[27mv[27m n[27mo[27mt[27m [27mt[27mr[27ma[27mc[27mk[27me[27md[27m"[?2004l
+=== S3 freeze ===
+[?1h=[33meb8e46f[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m Freeze prediction[m
+[33maa6a736[m Resume tolerates truncated final line; retry widened to transient connecti[m [33m[mon errors with error_type in failures; 27b seed check[m
+[33m9fc2ac2[m Add evidence redaction script[m
+[33m45b98b3[m Task 1: harness (block assembly + --dump-conditions) and runner (SPEC 4/5)[m
+[33mbf0ab26[m S0 and Spec ready[m
+[K[?1l>MISSING predictions-commit.txt
+0
+
+=== working tree clean? ===
+ [31mM[m transcripts/11-26.txt
+
+=== required files ===
+ok   SPEC.md
+ok   predictions.md
+ok   prompts.jsonl
+ok   persona.txt
+ok   harness.py
+ok   run_experiment.py
+ok   scrub_evidence.sh
+MISS .env.example
+ok   .gitignore
+
+=== evidence ===
+conditions_dump.txt
+endpoint-smoke.txt
+thinking-smoke.txt
+
+=== gitignore sanity ===
+4:.env
+7:results/debug/
+8:prompts_stub.jsonl
+9:persona_stub.txt
+
+=== no secrets tracked ===
+ok: .env not tracked
+[1m[7m%[27m[1m[0m                                                                                  [0m[27m[24m[J(base) jingwenlu@MacBook-Pro Deep-Learning-System_Agent-Harness-Ablation-Study % [K[?2004h[7mc[7md[7m "$PROJ"[27m[K
+[K
+[7m# 1. 预测冻结的 commit hash[27m[K
+[7mgit rev-parse eb8e46f > evidence/predictions-commit.txt[27m[K
+[7mcat evidence/predictions-commit.txt[27m[K
+[K
+[7m# 2. .env.example[27m[K
+[7mcat > .env.example <<'EOF'[27m[K
+[7m# Copy to .env and fill in real values. .env is gitignored.[27m[K
+[7mDLS_QWEN_BASE_URL=http://<host>:<port>/v1[27m[K
+[7mDLS_QWEN_API_KEY=<your-key-here>[27m[K
+[7mEOF[27m[K[12A[78C[27mcd[27m [27m"[27m$[27mP[27mR[27mO[27mJ[27m"[2B[27m#[27m [27m1[27m.[27m [27m预[27m[27m测[27m[27m冻[27m[27m结[27m[27m的[27m[27m [27mc[27mo[27mm[27mm[27mi[27mt[27m [27mh[27ma[27ms[27mh[1B[27mg[27mi[27mt[27m [27mr[27me[27mv[27m-[27mp[27ma[27mr[27ms[27me[27m [27me[27mb[27m8[27me[27m4[27m6[27mf[27m [27m>[27m [27me[27mv[27mi[27md[27me[27mn[27mc[27me[27m/[27mp[27mr[27me[27md[27mi[27mc[27mt[27mi[27mo[27mn[27ms[27m-[27mc[27mo[27mm[27mm[27mi[27mt[27m.[27mt[27mx[27mt[1B[27mc[27ma[27mt[27m [27me[27mv[27mi[27md[27me[27mn[27mc[27me[27m/[27mp[27mr[27me[27md[27mi[27mc[27mt[27mi[27mo[27mn[27ms[27m-[27mc[27mo[27mm[27mm[27mi[27mt[27m.[27mt[27mx[27mt[2B[27m#[27m [27m2[27m.[27m [27m.[27me[27mn[27mv[27m.[27me[27mx[27ma[27mm[27mp[27ml[27me[1B[27mc[27ma[27mt[27m [27m>[27m [27m.[27me[27mn[27mv[27m.[27me[27mx[27ma[27mm[27mp[27ml[27me[27m [27m<[27m<[27m'[27mE[27mO[27mF[27m'[1B[27m#[27m [27mC[27mo[27mp[27my[27m [27mt[27mo[27m [27m.[27me[27mn[27mv[27m [27ma[27mn[27md[27m [27mf[27mi[27ml[27ml[27m [27mi[27mn[27m [27mr[27me[27ma[27ml[27m [27mv[27ma[27ml[27mu[27me[27ms[27m.[27m [27m.[27me[27mn[27mv[27m [27mi[27ms[27m [27mg[27mi[27mt[27mi[27mg[27mn[27mo[27mr[27me[27md[27m.[1B[27mD[27mL[27mS[27m_[27mQ[27mW[27mE[27mN[27m_[27mB[27mA[27mS[27mE[27m_[27mU[27mR[27mL[27m=[27mh[27mt[27mt[27mp[27m:[27m/[27m/[27m<[27mh[27mo[27ms[27mt[27m>[27m:[27m<[27mp[27mo[27mr[27mt[27m>[27m/[27mv[27m1[1B[27mD[27mL[27mS[27m_[27mQ[27mW[27mE[27mN[27m_[27mA[27mP[27mI[27m_[27mK[27mE[27mY[27m=[27m<[27my[27mo[27mu[27mr[27m-[27mk[27me[27my[27m-[27mh[27me[27mr[27me[27m>[1B[27mE[27mO[27mF[?2004l
+zsh: command not found: #
+eb8e46f059b0455576f37948df1b0c96304269cf
+zsh: command not found: #
+[1m[7m%[27m[1m[0m                                                                                  [0m[27m[24m[J(base) jingwenlu@MacBook-Pro Deep-Learning-System_Agent-Harness-Ablation-Study % [K[?2004h>
+[7m| FORMATTING | 4 | 4 |[27m[K
+[K
+[7mThe `ABLATED` marker count was 5 rather than 4; the extra occurrence is the[27m[K
+[7mlegend line in the dump header, not a sixth ablated block. Confirmed by[27m[K
+[7minspecting the line numbers: four markers attach to a block name, one is[27m[K
+[7mexplanatory text.[27m[K
+[K
+[7m## The six checks[27m[K
+[K
+[7m| § | Check | Result |[27m[K
+[7m|---|---|---|[27m[K
+[7m| 1 | TASK, LENGTH and POST appear in all five renderings | PASS |[27m[K
+[7m| 2 | no_persona differs from full only by absence of the persona text; no task in[7ms[7mtruction removed with it | PASS |[27m[K
+[7m| 3 | no_memory still contains the post being replied to; only prior-turn context [7mi[7ms gone | PASS |[27m[K
+[7m| 4 | no_planning removes the think-then-act sentence and nothing else | PASS |[27m[K
+[7m| 5 | no_formatting removes only the style sentences; the length requirement survi[7mv[7mes | PASS |[27m[K
+[7m| 6 | No leftover blank-line artifact that changes prompt structure in one conditi[7mo[7mn but not others | PASS |[27m[K
+[K
+[7mCheck 5 is the one this spec changed between v1.0 and v1.1 — the length[27m[K
+[7mrequirement was moved out of the formatting block specifically so that the[27m[K
+[7mcontrol condition would not alter output length. The observed LENGTH count of 5[27m[K
+[7mconfirms the implementation follows v1.1 rather than the more intuitive v1.0[27m[K
+[7mbehaviour of deleting the whole formatting block.[27m[K
+[K
+[7mCheck 6 was verified mechanically: scanning the dump for consecutive blank lines[27m[K
+[7mreturned no hits inside any condition body.[27m[K
+[K
+[7m## Verdict[27m[K
+[K
+[7mAll six checks pass. Cleared for the pilot (S5).[27m[K
+[7mEOF[27m[K
+[K
+[7mgit add evidence/cleanliness-check.md[27m[K
+[7mgit commit -m "S4: record ablation cleanliness verification"[27m[K[37A[27m|[27m [27mF[27mO[27mR[27mM[27mA[27mT[27mT[27mI[27mN[27mG[27m [27m|[27m [27m4[27m [27m|[27m [27m4[27m [27m|[2B[27mT[27mh[27me[27m [27m`[27mA[27mB[27mL[27mA[27mT[27mE[27mD[27m`[27m [27mm[27ma[27mr[27mk[27me[27mr[27m [27mc[27mo[27mu[27mn[27mt[27m [27mw[27ma[27ms[27m [27m5[27m [27mr[27ma[27mt[27mh[27me[27mr[27m [27mt[27mh[27ma[27mn[27m [27m4[27m;[27m [27mt[27mh[27me[27m [27me[27mx[27mt[27mr[27ma[27m [27mo[27mc[27mc[27mu[27mr[27mr[27me[27mn[27mc[27me[27m [27mi[27ms[27m [27mt[27mh[27me[1B[27ml[27me[27mg[27me[27mn[27md[27m [27ml[27mi[27mn[27me[27m [27mi[27mn[27m [27mt[27mh[27me[27m [27md[27mu[27mm[27mp[27m [27mh[27me[27ma[27md[27me[27mr[27m,[27m [27mn[27mo[27mt[27m [27ma[27m [27ms[27mi[27mx[27mt[27mh[27m [27ma[27mb[27ml[27ma[27mt[27me[27md[27m [27mb[27ml[27mo[27mc[27mk[27m.[27m [27mC[27mo[27mn[27mf[27mi[27mr[27mm[27me[27md[27m [27mb[27my[1B[27mi[27mn[27ms[27mp[27me[27mc[27mt[27mi[27mn[27mg[27m [27mt[27mh[27me[27m [27ml[27mi[27mn[27me[27m [27mn[27mu[27mm[27mb[27me[27mr[27ms[27m:[27m [27mf[27mo[27mu[27mr[27m [27mm[27ma[27mr[27mk[27me[27mr[27ms[27m [27ma[27mt[27mt[27ma[27mc[27mh[27m [27mt[27mo[27m [27ma[27m [27mb[27ml[27mo[27mc[27mk[27m [27mn[27ma[27mm[27me[27m,[27m [27mo[27mn[27me[27m [27mi[27ms[1B[27me[27mx[27mp[27ml[27ma[27mn[27ma[27mt[27mo[27mr[27my[27m [27mt[27me[27mx[27mt[27m.[2B[27m#[27m#[27m [27mT[27mh[27me[27m [27ms[27mi[27mx[27m [27mc[27mh[27me[27mc[27mk[27ms[2B[27m|[27m [27m§[27m [27m|[27m [27mC[27mh[27me[27mc[27mk[27m [27m|[27m [27mR[27me[27ms[27mu[27ml[27mt[27m [27m|[1B[27m|[27m-[27m-[27m-[27m|[27m-[27m-[27m-[27m|[27m-[27m-[27m-[27m|[1B[27m|[27m [27m1[27m [27m|[27m [27mT[27mA[27mS[27mK[27m,[27m [27mL[27mE[27mN[27mG[27mT[27mH[27m [27ma[27mn[27md[27m [27mP[27mO[27mS[27mT[27m [27ma[27mp[27mp[27me[27ma[27mr[27m [27mi[27mn[27m [27ma[27ml[27ml[27m [27mf[27mi[27mv[27me[27m [27mr[27me[27mn[27md[27me[27mr[27mi[27mn[27mg[27ms[27m [27m|[27m [27mP[27mA[27mS[27mS[27m [27m|[1B[27m|[27m [27m2[27m [27m|[27m [27mn[27mo[27m_[27mp[27me[27mr[27ms[27mo[27mn[27ma[27m [27md[27mi[27mf[27mf[27me[27mr[27ms[27m [27mf[27mr[27mo[27mm[27m [27mf[27mu[27ml[27ml[27m [27mo[27mn[27ml[27my[27m [27mb[27my[27m [27ma[27mb[27ms[27me[27mn[27mc[27me[27m [27mo[27mf[27m [27mt[27mh[27me[27m [27mp[27me[27mr[27ms[27mo[27mn[27ma[27m [27mt[27me[27mx[27mt[27m;[27m [27mn[27mo[27m [27mt[27ma[27ms[27mk[27m [27mi[27mns[27mt[27mr[27mu[27mc[27mt[27mi[27mo[27mn[27m [27mr[27me[27mm[27mo[27mv[27me[27md[27m [27mw[27mi[27mt[27mh[27m [27mi[27mt[27m [27m|[27m [27mP[27mA[27mS[27mS[27m [27m|[1B[27m|[27m [27m3[27m [27m|[27m [27mn[27mo[27m_[27mm[27me[27mm[27mo[27mr[27my[27m [27ms[27mt[27mi[27ml[27ml[27m [27mc[27mo[27mn[27mt[27ma[27mi[27mn[27ms[27m [27mt[27mh[27me[27m [27mp[27mo[27ms[27mt[27m [27mb[27me[27mi[27mn[27mg[27m [27mr[27me[27mp[27ml[27mi[27me[27md[27m [27mt[27mo[27m;[27m [27mo[27mn[27ml[27my[27m [27mp[27mr[27mi[27mo[27mr[27m-[27mt[27mu[27mr[27mn[27m [27mc[27mo[27mn[27mt[27me[27mx[27mt[27m i[27ms[27m [27mg[27mo[27mn[27me[27m [27m|[27m [27mP[27mA[27mS[27mS[27m [27m|[1B[27m|[27m [27m4[27m [27m|[27m [27mn[27mo[27m_[27mp[27ml[27ma[27mn[27mn[27mi[27mn[27mg[27m [27mr[27me[27mm[27mo[27mv[27me[27ms[27m [27mt[27mh[27me[27m [27mt[27mh[27mi[27mn[27mk[27m-[27mt[27mh[27me[27mn[27m-[27ma[27mc[27mt[27m [27ms[27me[27mn[27mt[27me[27mn[27mc[27me[27m [27ma[27mn[27md[27m [27mn[27mo[27mt[27mh[27mi[27mn[27mg[27m [27me[27ml[27ms[27me[27m [27m|[27m [27mP[27mA[27mS[27mS[27m [27m|[1B[27m|[27m [27m5[27m [27m|[27m [27mn[27mo[27m_[27mf[27mo[27mr[27mm[27ma[27mt[27mt[27mi[27mn[27mg[27m [27mr[27me[27mm[27mo[27mv[27me[27ms[27m [27mo[27mn[27ml[27my[27m [27mt[27mh[27me[27m [27ms[27mt[27my[27ml[27me[27m [27ms[27me[27mn[27mt[27me[27mn[27mc[27me[27ms[27m;[27m [27mt[27mh[27me[27m [27ml[27me[27mn[27mg[27mt[27mh[27m [27mr[27me[27mq[27mu[27mi[27mr[27me[27mm[27me[27mn[27mt[27m [27ms[27mu[27mr[27mv[27miv[27me[27ms[27m [27m|[27m [27mP[27mA[27mS[27mS[27m [27m|[1B[27m|[27m [27m6[27m [27m|[27m [27mN[27mo[27m [27ml[27me[27mf[27mt[27mo[27mv[27me[27mr[27m [27mb[27ml[27ma[27mn[27mk[27m-[27ml[27mi[27mn[27me[27m [27ma[27mr[27mt[27mi[27mf[27ma[27mc[27mt[27m [27mt[27mh[27ma[27mt[27m [27mc[27mh[27ma[27mn[27mg[27me[27ms[27m [27mp[27mr[27mo[27mm[27mp[27mt[27m [27ms[27mt[27mr[27mu[27mc[27mt[27mu[27mr[27me[27m [27mi[27mn[27m [27mo[27mn[27me[27m [27mc[27mo[27mn[27md[27mi[27mt[27mio[27mn[27m [27mb[27mu[27mt[27m [27mn[27mo[27mt[27m [27mo[27mt[27mh[27me[27mr[27ms[27m [27m|[27m [27mP[27mA[27mS[27mS[27m [27m|[2B[27mC[27mh[27me[27mc[27mk[27m [27m5[27m [27mi[27ms[27m [27mt[27mh[27me[27m [27mo[27mn[27me[27m [27mt[27mh[27mi[27ms[27m [27ms[27mp[27me[27mc[27m [27mc[27mh[27ma[27mn[27mg[27me[27md[27m [27mb[27me[27mt[27mw[27me[27me[27mn[27m [27mv[27m1[27m.[27m0[27m [27ma[27mn[27md[27m [27mv[27m1[27m.[27m1[27m [27m—[27m [27mt[27mh[27me[27m [27ml[27me[27mn[27mg[27mt[27mh[1B[27mr[27me[27mq[27mu[27mi[27mr[27me[27mm[27me[27mn[27mt[27m [27mw[27ma[27ms[27m [27mm[27mo[27mv[27me[27md[27m [27mo[27mu[27mt[27m [27mo[27mf[27m [27mt[27mh[27me[27m [27mf[27mo[27mr[27mm[27ma[27mt[27mt[27mi[27mn[27mg[27m [27mb[27ml[27mo[27mc[27mk[27m [27ms[27mp[27me[27mc[27mi[27mf[27mi[27mc[27ma[27ml[27ml[27my[27m [27ms[27mo[27m [27mt[27mh[27ma[27mt[27m [27mt[27mh[27me[1B[27mc[27mo[27mn[27mt[27mr[27mo[27ml[27m [27mc[27mo[27mn[27md[27mi[27mt[27mi[27mo[27mn[27m [27mw[27mo[27mu[27ml[27md[27m [27mn[27mo[27mt[27m [27ma[27ml[27mt[27me[27mr[27m [27mo[27mu[27mt[27mp[27mu[27mt[27m [27ml[27me[27mn[27mg[27mt[27mh[27m.[27m [27mT[27mh[27me[27m [27mo[27mb[27ms[27me[27mr[27mv[27me[27md[27m [27mL[27mE[27mN[27mG[27mT[27mH[27m [27mc[27mo[27mu[27mn[27mt[27m [27mo[27mf[27m [27m5[1B[27mc[27mo[27mn[27mf[27mi[27mr[27mm[27ms[27m [27mt[27mh[27me[27m [27mi[27mm[27mp[27ml[27me[27mm[27me[27mn[27mt[27ma[27mt[27mi[27mo[27mn[27m [27mf[27mo[27ml[27ml[27mo[27mw[27ms[27m [27mv[27m1[27m.[27m1[27m [27mr[27ma[27mt[27mh[27me[27mr[27m [27mt[27mh[27ma[27mn[27m [27mt[27mh[27me[27m [27mm[27mo[27mr[27me[27m [27mi[27mn[27mt[27mu[27mi[27mt[27mi[27mv[27me[27m [27mv[27m1[27m.[27m0[1B[27mb[27me[27mh[27ma[27mv[27mi[27mo[27mu[27mr[27m [27mo[27mf[27m [27md[27me[27ml[27me[27mt[27mi[27mn[27mg[27m [27mt[27mh[27me[27m [27mw[27mh[27mo[27ml[27me[27m [27mf[27mo[27mr[27mm[27ma[27mt[27mt[27mi[27mn[27mg[27m [27mb[27ml[27mo[27mc[27mk[27m.[2B[27mC[27mh[27me[27mc[27mk[27m [27m6[27m [27mw[27ma[27ms[27m [27mv[27me[27mr[27mi[27mf[27mi[27me[27md[27m [27mm[27me[27mc[27mh[27ma[27mn[27mi[27mc[27ma[27ml[27ml[27my[27m:[27m [27ms[27mc[27ma[27mn[27mn[27mi[27mn[27mg[27m [27mt[27mh[27me[27m [27md[27mu[27mm[27mp[27m [27mf[27mo[27mr[27m [27mc[27mo[27mn[27ms[27me[27mc[27mu[27mt[27mi[27mv[27me[27m [27mb[27ml[27ma[27mn[27mk[27m [27ml[27mi[27mn[27me[27ms[1B[27mr[27me[27mt[27mu[27mr[27mn[27me[27md[27m [27mn[27mo[27m [27mh[27mi[27mt[27ms[27m [27mi[27mn[27ms[27mi[27md[27me[27m [27ma[27mn[27my[27m [27mc[27mo[27mn[27md[27mi[27mt[27mi[27mo[27mn[27m [27mb[27mo[27md[27my[27m.[2B[27m#[27m#[27m [27mV[27me[27mr[27md[27
