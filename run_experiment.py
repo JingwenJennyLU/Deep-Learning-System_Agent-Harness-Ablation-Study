@@ -30,6 +30,10 @@ Usage (all paths relative to the repository root):
   python run_experiment.py                                  # main run
   python run_experiment.py --debug \\
       --prompts prompts_stub.jsonl --persona persona_stub.txt
+
+Pilot-only flags (the main run uses none of them; with no flags the run is
+unchanged): --k, --conditions, --prompt-ids, --out. The effective k,
+condition subset and prompt-id subset are recorded in the run log line.
 """
 
 from __future__ import annotations
@@ -79,13 +83,15 @@ DEBUG_DIR = Path("results/debug")
 
 
 class RunnerConfig:
-    def __init__(self, debug: bool) -> None:
+    def __init__(self, debug: bool, out: Path | None = None) -> None:
         self.debug = debug
         self.model = DEBUG_MODEL if debug else MAIN_MODEL
         self.run_tag = "debug" if debug else "main"
         self.outputs_dir = DEBUG_DIR if debug else RESULTS_DIR
-        self.outputs_file = self.outputs_dir / "raw_outputs.jsonl"
-        self.failures_file = self.outputs_dir / "failures.jsonl"
+        self.outputs_file = (
+            out if out is not None else self.outputs_dir / "raw_outputs.jsonl"
+        )
+        self.failures_file = self.outputs_file.parent / "failures.jsonl"
 
 
 def require_env() -> tuple[str, str]:
@@ -471,14 +477,27 @@ def process_one(
     return "ok"
 
 
+def parse_csv_list(value: str) -> list[str]:
+    """Comma-separated CLI list -> de-duplicated list, order preserved."""
+    items: list[str] = []
+    for item in value.split(","):
+        item = item.strip()
+        if item and item not in items:
+            items.append(item)
+    return items
+
+
 def run(
     cfg: RunnerConfig,
     base_url: str,
     api_key: str,
     prompts: dict[str, dict],
     persona: str,
+    k: int,
+    condition_list: list[str],
+    prompt_id_list: list[str],
 ) -> None:
-    cfg.outputs_dir.mkdir(parents=True, exist_ok=True)
+    cfg.outputs_file.parent.mkdir(parents=True, exist_ok=True)
 
     commit = harness_commit()
     run_id = (
@@ -493,19 +512,28 @@ def run(
               f"triples already present in {cfg.outputs_file}")
 
     # Interleaved order (SPEC section 5.1): prompts outer, conditions inner,
-    # samples 0..k-1 within each condition.
+    # samples 0..k-1 within each condition. Prompt order is the prompts-file
+    # order restricted to the selected ids; condition order is the SPEC
+    # section 3.3 order restricted to the selected conditions. Resume keying
+    # is unchanged: (prompt_id, condition, sample_index), so a subset run
+    # resumes correctly against a file holding records outside the subset.
     tasks: list[tuple[dict, str, int]] = []
+    total = 0
     for prompt_id in prompts:
+        if prompt_id not in prompt_id_list:
+            continue
         prompt = prompts[prompt_id]
-        for condition in CONDITIONS:
-            for sample_index in range(SAMPLES_PER_PROMPT):
+        for condition in condition_list:
+            for sample_index in range(k):
+                total += 1
                 if (prompt_id, condition, sample_index) in done:
                     continue
                 tasks.append((prompt, condition, sample_index))
 
-    total = len(tasks) + len(done)
     print(f"run {run_id}: {total} total triples, {len(tasks)} to run, "
-          f"model={cfg.model}, concurrency={CONCURRENCY}")
+          f"model={cfg.model}, concurrency={CONCURRENCY}, k={k}, "
+          f"conditions={','.join(condition_list)}, "
+          f"prompt_ids={','.join(prompt_id_list)}")
     if not tasks:
         print("nothing to do")
         return
@@ -513,7 +541,7 @@ def run(
     tripwire = ReasoningTripwire()
     appender = JsonlAppender()
     ok = failed = 0
-    completed = len(done)
+    completed = total - len(tasks)
 
     with ThreadPoolExecutor(max_workers=CONCURRENCY) as pool:
         futures = [
@@ -563,13 +591,64 @@ def main(argv: list[str] | None = None) -> int:
         "--persona", type=Path, default=Path("persona.txt"),
         help="path to the persona file (default: persona.txt)",
     )
+    parser.add_argument(
+        "--k", type=int, default=SAMPLES_PER_PROMPT,
+        help=f"samples per (prompt, condition); default {SAMPLES_PER_PROMPT}",
+    )
+    parser.add_argument(
+        "--conditions", type=str, default=None,
+        help="comma-separated subset of the five SPEC section 3.3 condition "
+             "names (default: all five)",
+    )
+    parser.add_argument(
+        "--prompt-ids", type=str, default=None,
+        help="comma-separated prompt_id values (default: all)",
+    )
+    parser.add_argument(
+        "--out", type=Path, default=None,
+        help="output path for raw records "
+             f"(default: {RESULTS_DIR}/raw_outputs.jsonl, or "
+             f"{DEBUG_DIR}/raw_outputs.jsonl under --debug); the failures "
+             "file is written next to it",
+    )
     args = parser.parse_args(argv)
 
-    cfg = RunnerConfig(debug=args.debug)
+    if args.k < 1:
+        parser.error(f"--k must be >= 1, got {args.k}")
+
+    if args.conditions is not None:
+        condition_list = parse_csv_list(args.conditions)
+        unknown = [c for c in condition_list if c not in CONDITIONS]
+        if unknown:
+            parser.error(
+                f"unknown condition name(s) {unknown}; valid names: "
+                f"{sorted(CONDITIONS)}"
+            )
+        if not condition_list:
+            parser.error("--conditions named no conditions")
+    else:
+        condition_list = list(CONDITIONS)
+
+    cfg = RunnerConfig(debug=args.debug, out=args.out)
     base_url, api_key = require_env()
     prompts = load_prompts(args.prompts)
+
+    if args.prompt_ids is not None:
+        prompt_id_list = parse_csv_list(args.prompt_ids)
+        missing = [p for p in prompt_id_list if p not in prompts]
+        if missing:
+            sys.exit(
+                f"prompt_id(s) not present in {args.prompts}: {missing}; "
+                f"available: {sorted(prompts)}"
+            )
+        if not prompt_id_list:
+            parser.error("--prompt-ids named no prompt ids")
+    else:
+        prompt_id_list = list(prompts)
+
     persona = load_persona(args.persona)
-    run(cfg, base_url, api_key, prompts, persona)
+    run(cfg, base_url, api_key, prompts, persona,
+        args.k, condition_list, prompt_id_list)
     return 0
 
 
