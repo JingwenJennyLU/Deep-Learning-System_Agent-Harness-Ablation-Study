@@ -1,0 +1,22 @@
+run 2026-11-26T23:31:53Z-main: 20 total triples, 20 to run, model=qwen3.8-27b, concurrency=6, k=2, conditions=full,no_persona, prompt_ids=ctrl_01,emot_01,emot_02,casu_01,tech_01
+[1/20] ok=1 failed=0
+[2/20] ok=2 failed=0
+[3/20] ok=3 failed=0
+[4/20] ok=4 failed=0
+[5/20] ok=5 failed=0
+[6/20] ok=6 failed=0
+[7/20] ok=7 failed=0
+[8/20] ok=8 failed=0
+[9/20] ok=9 failed=0
+[10/20] ok=10 failed=0
+[11/20] ok=11 failed=0
+[12/20] ok=12 failed=0
+[13/20] ok=13 failed=0
+[14/20] ok=14 failed=0
+[15/20] ok=15 failed=0
+[16/20] ok=16 failed=0
+[17/20] ok=17 failed=0
+[18/20] ok=18 failed=0
+[19/20] ok=19 failed=0
+[20/20] ok=20 failed=0
+run 2026-11-26T23:31:53Z-main finished: 20 new records, 0 failures (see no failures)
