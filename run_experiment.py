@@ -5,9 +5,11 @@ Contract implemented here:
   - Sampling parameters from SPEC section 4, identical for all five
     conditions, including the resolved request shape from SPEC section 2.2.
   - Concurrency 4-8 (CONCURRENCY below), exponential backoff on HTTP 429 and
-    5xx (base 2s, max 5 attempts).
+    5xx and on transient connection-level failures (refusals, read timeouts,
+    resets; base 2s, max 5 attempts).
   - Resumable by (prompt_id, condition, sample_index) triples already present
-    in the outputs file.
+    in the outputs file. A truncated final line (a kill -9 mid-append) is
+    dropped at startup with a log message; a corrupt non-final line aborts.
   - Prompts in the outer loop, conditions in the inner loop (interleaved, not
     blocked), samples 0..k-1 within each condition.
   - Append-only writes with a flush after each record.
@@ -194,28 +196,41 @@ def build_request_body(system_message: str, user_message: str,
 
 def call_with_retries(
     base_url: str, api_key: str, body: dict,
-) -> tuple[dict, str | None, int]:
-    """Retry on HTTP 429 and 5xx with exponential backoff (base 2s, max 5
-    attempts). Returns (response, None, attempts) on success or
-    (None, error_string, attempts) after the attempts are exhausted or on a
-    non-retryable error."""
+) -> tuple[dict, str | None, str | None, int]:
+    """Retry on HTTP 429, 5xx, and transient connection-level errors
+    (refusals, read timeouts, resets) with exponential backoff (base 2s, max
+    5 attempts). Returns (response, None, None, attempts) on success or
+    (None, error_string, error_type, attempts) after the attempts are
+    exhausted or on a non-retryable error."""
     delay = RETRY_BASE_S
     last_error = ""
+    last_type = ""
     for attempt in range(1, MAX_ATTEMPTS + 1):
         try:
-            return chat_completion(base_url, api_key, body), None, attempt
+            return chat_completion(base_url, api_key, body), None, None, attempt
         except urllib.error.HTTPError as e:
+            last_type = f"HTTPError {e.code}"
             last_error = f"HTTP {e.code} (attempt {attempt}/{MAX_ATTEMPTS}): {e.read()[:500]!r}"
             if (e.code == 429 or 500 <= e.code < 600) and attempt < MAX_ATTEMPTS:
                 time.sleep(delay)
                 delay *= 2
                 continue
-            return None, last_error, attempt
-        except (urllib.error.URLError, TimeoutError, OSError, ValueError) as e:
-            # Connection-level or non-HTTP failure: not a 429/5xx, so per
-            # SPEC section 5.1 it is not retried; it goes to the failures file.
-            return None, f"{type(e).__name__} (attempt {attempt}/{MAX_ATTEMPTS}): {e}", attempt
-    return None, last_error, MAX_ATTEMPTS
+            return None, last_error, last_type, attempt
+        except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as e:
+            # Transient connection-level failure (refusal, read timeout,
+            # reset): same backoff as 429/5xx.
+            last_type = type(e).__name__
+            last_error = f"{last_type} (attempt {attempt}/{MAX_ATTEMPTS}): {e}"
+            if attempt < MAX_ATTEMPTS:
+                time.sleep(delay)
+                delay *= 2
+                continue
+            return None, last_error, last_type, attempt
+        except ValueError as e:
+            # Malformed response body: not transient; to the failures file.
+            return None, f"ValueError (attempt {attempt}/{MAX_ATTEMPTS}): {e}", \
+                "ValueError", attempt
+    return None, last_error, last_type, MAX_ATTEMPTS
 
 
 # ---------------------------------------------------------------------------
@@ -239,25 +254,48 @@ class JsonlAppender:
 
 def load_done_triples(outputs_file: Path) -> set[tuple[str, str, int]]:
     """(prompt_id, condition, sample_index) triples already present in the
-    outputs file (SPEC section 5.1 resumability)."""
-    done: set[tuple[str, str, int]] = set()
+    outputs file (SPEC section 5.1 resumability).
+
+    A kill -9 mid-append can leave a truncated final line. If the final line
+    does not parse, it is dropped (the file is rewritten without it) and the
+    recovery is logged. A corrupt non-final line still aborts: the file
+    would be internally inconsistent and resuming over it is unsafe.
+    """
     if not outputs_file.exists():
-        return done
-    with outputs_file.open(encoding="utf-8") as f:
-        for lineno, line in enumerate(f, 1):
-            line = line.strip()
-            if not line:
+        return set()
+    lines = outputs_file.read_text(encoding="utf-8").splitlines()
+    last_nonempty = max(
+        (i for i, l in enumerate(lines) if l.strip()), default=None
+    )
+    done: set[tuple[str, str, int]] = set()
+    dropped_index: int | None = None
+    for i, line in enumerate(lines):
+        if not line.strip():
+            continue
+        try:
+            rec = json.loads(line)
+        except json.JSONDecodeError:
+            if i == last_nonempty:
+                dropped_index = i
                 continue
-            try:
-                rec = json.loads(line)
-            except json.JSONDecodeError:
-                sys.exit(
-                    f"aborting: {outputs_file}:{lineno} is not valid JSON; "
-                    "refusing to resume over a corrupt outputs file"
-                )
-            done.add(
-                (rec["prompt_id"], rec["condition"], rec["sample_index"])
+            sys.exit(
+                f"aborting: {outputs_file}:{i + 1} is not valid JSON and is "
+                "not the final line; refusing to resume over a corrupt "
+                "outputs file"
             )
+        done.add(
+            (rec["prompt_id"], rec["condition"], rec["sample_index"])
+        )
+    if dropped_index is not None:
+        kept = [l for i, l in enumerate(lines) if i != dropped_index]
+        outputs_file.write_text(
+            "\n".join(kept).rstrip("\n") + "\n", encoding="utf-8"
+        )
+        print(
+            f"resume: dropped a truncated final line at "
+            f"{outputs_file}:{dropped_index + 1} that did not parse as JSON; "
+            f"rewrote the file without it"
+        )
     return done
 
 
@@ -393,7 +431,9 @@ def process_one(
     body = build_request_body(system_message, user_message, cfg.model, seed)
 
     t0 = time.monotonic()
-    resp, error, attempts_made = call_with_retries(base_url, api_key, body)
+    resp, error, error_type, attempts_made = call_with_retries(
+        base_url, api_key, body
+    )
     latency_s = round(time.monotonic() - t0, 3)
 
     if resp is None:
@@ -412,6 +452,7 @@ def process_one(
                 "model": cfg.model,
                 "seed": seed,
                 "attempts_made": attempts_made,
+                "error_type": error_type,
                 "error": error,
             },
         )

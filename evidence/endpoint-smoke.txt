@@ -4,3 +4,8 @@ call 1 content: 'Yes, cats do dream. They often dream about playing, hunting, or
 call 2 content: 'Yes, cats do dream. They often dream about playing, hunting, or exploring.'
 identical: True
 
+endpoint-smoke: seed-honoring check, 2026-11-26T21:47:32Z, model qwen3.8-27b (main), seed=1929185767
+two identical requests, same seed (temperature 0.8, top_p 0.9, max_tokens 100)
+call 1 content: 'Yes, cats do dream, as they exhibit REM sleep patterns and physical twitches similar to humans. Their dreams likely involve processing daily experiences and instinctual behaviors like hunting or playing.'
+call 2 content: 'Yes, cats do dream, as they exhibit REM sleep patterns and physical twitches similar to humans. Their dreams likely involve processing daily experiences and instinctual behaviors like hunting or playing.'
+identical: True
