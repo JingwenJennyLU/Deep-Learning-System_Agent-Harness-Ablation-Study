@@ -1,0 +1,6 @@
+endpoint-smoke: seed-honoring check, 2026-11-26T21:26:58Z, model qwen3-1.7b (debug), seed=3098228067
+two identical requests, same seed (temperature 0.8, top_p 0.9, max_tokens 100)
+call 1 content: 'Yes, cats do dream. They often dream about playing, hunting, or exploring.'
+call 2 content: 'Yes, cats do dream. They often dream about playing, hunting, or exploring.'
+identical: True
+

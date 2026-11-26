@@ -1,3 +1,9 @@
 .DS_Store
+__pycache__/
+*.pyc
+.env
+venv/
+.venv/
+results/debug/
 prompts_stub.jsonl
 persona_stub.txt

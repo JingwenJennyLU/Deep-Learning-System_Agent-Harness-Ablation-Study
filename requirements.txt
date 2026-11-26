@@ -1,0 +1,4 @@
+# Task 1 (harness + runner) uses only the Python standard library,
+# so no dependencies are pinned here yet.
+# Task 2 will pin the metrics dependencies (VADER, MTLD, plotting) here
+# with exact versions per SPEC section 6.
