@@ -144,8 +144,8 @@ rows = [{"condition": "full", "word_count": 5, "compound": 0.0, "bin_index": 5,
          "mtld_excluded": False, "mtld": 10.0, "token_count": 10,
          "prompt_id": "p", "category": "x", "sample_index": 0,
          "completion_tokens": 10, "finish_reason": "stop", "had_think_tag": False}]
-recs = [{"condition": "full", "system_message": "same", "completion_tokens": 10,
-         "finish_reason": "stop", "had_think_tag": False,
+recs = [{"condition": "full", "system_message": "same", "user_message": "u1",
+         "completion_tokens": 10, "finish_reason": "stop", "had_think_tag": False,
          "has_reasoning_content": False, "prompt_id": "p", "category": "x",
          "sample_index": 0, "raw_response": "x", "response_text": "x"}]
 table = metrics.confound_table(recs, rows, ["full"])
@@ -155,10 +155,38 @@ check("confound: has_reasoning_content_count row present",
 
 try:
     metrics.confound_table(
-        [dict(recs[0]), dict(recs[0], system_message="different")], rows, ["full"])
+        [dict(recs[0]), dict(recs[0], system_message="different",
+                            user_message="u2")], rows, ["full"])
     check("confound: non-uniform system message raises", False)
 except AssertionError:
     check("confound: non-uniform system message raises", True)
+
+# ---------------------------------------------------------------------------
+# POST-HOC sentence-level variant (2026-11-27)
+# ---------------------------------------------------------------------------
+
+check("sentences: two sentences",
+      metrics.split_sentences("First one. Second one.") == ["First one.", "Second one."])
+check("sentences: terminal punctuation variants",
+      metrics.split_sentences("Wow! Really? Yes.") == ["Wow!", "Really?", "Yes."])
+check("sentences: no boundary -> single sentence",
+      metrics.split_sentences("No boundary here") == ["No boundary here"])
+check("sentences: lowercase continuation stays in one sentence",
+      metrics.split_sentences("Wait and he said no, and left.") == ["Wait and he said no, and left."])
+check("vader_class: thresholds at +/-0.05 and neutral band",
+      (metrics.vader_class(0.05), metrics.vader_class(-0.05), metrics.vader_class(0.0))
+      == ("positive", "negative", "neutral"))
+sm = metrics.sentence_metrics("I love this, it is great. Terrible idea. Meh.")
+check("sentence_metrics: counts sum to n_sentences",
+      sm["n_sentences"] == sm["sentence_n_positive"]
+      + sm["sentence_n_neutral"] + sm["sentence_n_negative"]
+      and sm["n_sentences"] == 3)
+check("sentence_metrics: mean compound is a float in [-1, 1]",
+      sm["sentence_mean_compound"] is not None
+      and -1.0 <= sm["sentence_mean_compound"] <= 1.0)
+check("sentence_metrics: empty text -> 0 sentences, None mean",
+      metrics.sentence_metrics("")["n_sentences"] == 0
+      and metrics.sentence_metrics("")["sentence_mean_compound"] is None)
 
 print()
 if FAILURES:

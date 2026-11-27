@@ -1,0 +1,754 @@
+{
+  "generated_utc": "2026-11-27T19:07:21Z",
+  "primary_analysis": "document-level VADER compound on the full reply text (frozen SPEC section 6.2)",
+  "post_hoc_note": "sentence_level_post_hoc_2026_11_27 is a POST-HOC robustness analysis added 2026-11-27 after the 30-output spot-check diagnosed document-level saturation; it is not pre-registered and must not be described as pre-specified anywhere",
+  "inputs": {
+    "raw_outputs": "results/raw_outputs.jsonl",
+    "run_id": "2026-11-27T04:26:19Z-main",
+    "n_records": 1000,
+    "n_prompts": 20,
+    "conditions": [
+      "full",
+      "no_persona",
+      "no_memory",
+      "no_planning",
+      "no_formatting"
+    ]
+  },
+  "seeds": {
+    "document_permutation": 1001,
+    "document_floor_b": 1002,
+    "document_n_matched_100v100": 1003,
+    "document_bootstrap_cluster": 1004,
+    "sentence_permutation": 1005,
+    "sentence_floor_b": 1006,
+    "sentence_n_matched_100v100": 1007,
+    "sentence_bootstrap_cluster": 1008,
+    "mtld_bootstrap_cluster": 1009,
+    "per_category_permutation": 1010,
+    "per_category_floor_b_diagnostic": 1011
+  },
+  "confound_table_spec_6_4": {
+    "full": {
+      "completion_tokens_mean": 169.35,
+      "completion_tokens_sd": 17.834174748070726,
+      "word_count_mean": 139.5,
+      "word_count_sd": 14.396398209518768,
+      "finish_reason_length_count": 0,
+      "had_think_tag_count": 0,
+      "has_reasoning_content_count": 0,
+      "system_message_length_words": 348,
+      "system_message_length_chars": 1992,
+      "user_message_length_words_mean": 61.2,
+      "user_message_length_chars_mean": 347.55
+    },
+    "no_persona": {
+      "completion_tokens_mean": 158.585,
+      "completion_tokens_sd": 13.419507850691614,
+      "word_count_mean": 134.015,
+      "word_count_sd": 11.607257087073894,
+      "finish_reason_length_count": 0,
+      "had_think_tag_count": 0,
+      "has_reasoning_content_count": 0,
+      "system_message_length_words": 100,
+      "system_message_length_chars": 553,
+      "user_message_length_words_mean": 61.2,
+      "user_message_length_chars_mean": 347.55
+    },
+    "no_memory": {
+      "completion_tokens_mean": 167.91,
+      "completion_tokens_sd": 17.151758337568538,
+      "word_count_mean": 140.535,
+      "word_count_sd": 13.956816925555316,
+      "finish_reason_length_count": 0,
+      "had_think_tag_count": 0,
+      "has_reasoning_content_count": 0,
+      "system_message_length_words": 348,
+      "system_message_length_chars": 1992,
+      "user_message_length_words_mean": 32.8,
+      "user_message_length_chars_mean": 180.6
+    },
+    "no_planning": {
+      "completion_tokens_mean": 169.765,
+      "completion_tokens_sd": 16.20285274838754,
+      "word_count_mean": 141.91,
+      "word_count_sd": 12.827886551058759,
+      "finish_reason_length_count": 0,
+      "had_think_tag_count": 0,
+      "has_reasoning_content_count": 0,
+      "system_message_length_words": 319,
+      "system_message_length_chars": 1834,
+      "user_message_length_words_mean": 61.2,
+      "user_message_length_chars_mean": 347.55
+    },
+    "no_formatting": {
+      "completion_tokens_mean": 177.405,
+      "completion_tokens_sd": 18.55051435714312,
+      "word_count_mean": 138.105,
+      "word_count_sd": 14.67620283480169,
+      "finish_reason_length_count": 0,
+      "had_think_tag_count": 0,
+      "has_reasoning_content_count": 0,
+      "system_message_length_words": 306,
+      "system_message_length_chars": 1756,
+      "user_message_length_words_mean": 61.2,
+      "user_message_length_chars_mean": 347.55
+    }
+  },
+  "mtld_exclusion_spec_6_3": {
+    "full": {
+      "n_samples": 200,
+      "mtld_excluded": 0,
+      "mtld_excluded_fraction": 0.0,
+      "flag_exceeds_15pct": false
+    },
+    "no_persona": {
+      "n_samples": 200,
+      "mtld_excluded": 0,
+      "mtld_excluded_fraction": 0.0,
+      "flag_exceeds_15pct": false
+    },
+    "no_memory": {
+      "n_samples": 200,
+      "mtld_excluded": 0,
+      "mtld_excluded_fraction": 0.0,
+      "flag_exceeds_15pct": false
+    },
+    "no_planning": {
+      "n_samples": 200,
+      "mtld_excluded": 0,
+      "mtld_excluded_fraction": 0.0,
+      "flag_exceeds_15pct": false
+    },
+    "no_formatting": {
+      "n_samples": 200,
+      "mtld_excluded": 0,
+      "mtld_excluded_fraction": 0.0,
+      "flag_exceeds_15pct": false
+    }
+  },
+  "document_level_bin_occupancy": {
+    "bin_edges": [
+      -1.0,
+      -0.8,
+      -0.6,
+      -0.4,
+      -0.2,
+      -0.05,
+      0.05,
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      1.0
+    ],
+    "pooled_all_1000_records": [
+      418,
+      116,
+      70,
+      39,
+      30,
+      14,
+      24,
+      42,
+      47,
+      67,
+      133
+    ],
+    "per_condition": {
+      "full": [
+        104,
+        22,
+        15,
+        5,
+        7,
+        1,
+        5,
+        8,
+        13,
+        10,
+        10
+      ],
+      "no_persona": [
+        18,
+        13,
+        10,
+        5,
+        8,
+        4,
+        4,
+        13,
+        13,
+        26,
+        86
+      ],
+      "no_memory": [
+        91,
+        36,
+        12,
+        18,
+        8,
+        4,
+        5,
+        3,
+        5,
+        9,
+        9
+      ],
+      "no_planning": [
+        102,
+        28,
+        13,
+        5,
+        3,
+        3,
+        7,
+        10,
+        7,
+        10,
+        12
+      ],
+      "no_formatting": [
+        103,
+        17,
+        20,
+        6,
+        4,
+        2,
+        3,
+        8,
+        9,
+        12,
+        16
+      ]
+    }
+  },
+  "document_level_primary": {
+    "observed_kl_and_jsd_full_n_200v200_records": {
+      "no_persona": {
+        "kl_bits": 1.050108,
+        "jsd_bits": 0.227341
+      },
+      "no_memory": {
+        "kl_bits": 0.406913,
+        "jsd_bits": 0.093215
+      },
+      "no_planning": {
+        "kl_bits": 0.388217,
+        "jsd_bits": 0.085931
+      },
+      "no_formatting": {
+        "kl_bits": 0.385295,
+        "jsd_bits": 0.089935
+      }
+    },
+    "permutation_test_spec_7_1": {
+      "B": 10000,
+      "p_formula": "p = (1 + #{KL_perm >= KL_obs}) / (1 + B)",
+      "no_persona": {
+        "kl_observed_bits": 1.050108,
+        "p_value": 0.0001,
+        "null_p95_bits": 0.128635
+      },
+      "no_memory": {
+        "kl_observed_bits": 0.406913,
+        "p_value": 0.0001,
+        "null_p95_bits": 0.129406
+      },
+      "no_planning": {
+        "kl_observed_bits": 0.388217,
+        "p_value": 0.0001,
+        "null_p95_bits": 0.127284
+      },
+      "no_formatting": {
+        "kl_observed_bits": 0.385295,
+        "p_value": 0.0001,
+        "null_p95_bits": 0.126328
+      }
+    },
+    "holm_bonferroni_spec_7_2": {
+      "family": [
+        "no_persona",
+        "no_memory",
+        "no_planning"
+      ],
+      "alpha": 0.05,
+      "raw_p": {
+        "no_persona": 0.0001,
+        "no_memory": 0.0001,
+        "no_planning": 0.0001
+      },
+      "holm_adjusted_p": {
+        "no_persona": 0.0003,
+        "no_memory": 0.0003,
+        "no_planning": 0.0003
+      }
+    },
+    "noise_floors_spec_7_3": {
+      "floor_a_control": {
+        "condition": "no_formatting",
+        "observed_kl_bits": 0.385295,
+        "permutation_p_value": 0.0001
+      },
+      "floor_b_split_half_baseline_100v100": {
+        "n_splits": 1000,
+        "kl_direction": "KL(half_A || half_B), fixed direction; A is the first 5 of 10 records sampled per prompt. The halves are exchangeable, so the direction is arbitrary but fixed, matching the directed observed statistic",
+        "floor_95_bits": 0.239805,
+        "mean_bits": 0.127169,
+        "median_bits": 0.118068
+      }
+    },
+    "n_matched_100v100_stratified_without_replacement": {
+      "n_draws": 1000,
+      "note": "not comparable to floor_b except via these n-matched estimates; do not mix with full-n observed values",
+      "no_persona": {
+        "mean_bits": 1.264311,
+        "p025_bits": 0.918052,
+        "p975_bits": 1.742908
+      },
+      "no_memory": {
+        "mean_bits": 0.211263,
+        "p025_bits": 0.091507,
+        "p975_bits": 0.380082
+      },
+      "no_planning": {
+        "mean_bits": 0.101741,
+        "p025_bits": 0.035811,
+        "p975_bits": 0.196072
+      },
+      "no_formatting": {
+        "mean_bits": 0.097813,
+        "p025_bits": 0.032145,
+        "p975_bits": 0.192722
+      }
+    },
+    "adjudication_spec_7_4": {
+      "criterion_1_kl_no_persona_greater_than_both_substantive_ablations": {
+        "values": {
+          "no_persona": 1.050108,
+          "no_memory": 0.406913,
+          "no_planning": 0.388217
+        },
+        "pass": true
+      },
+      "criterion_2_kl_no_persona_greater_than_control": {
+        "values": {
+          "no_persona": 1.050108,
+          "no_formatting": 0.385295
+        },
+        "pass": true
+      },
+      "criterion_3_n_matched_lower_ci_above_floor_95": {
+        "values": {
+          "no_persona_p025_bits": 0.918052,
+          "floor_95_bits": 0.239805
+        },
+        "pass": true
+      },
+      "criterion_4_holm_adjusted_p_no_persona_below_alpha": {
+        "values": {
+          "holm_adjusted_p": 0.0003,
+          "alpha": 0.05
+        },
+        "pass": true
+      }
+    },
+    "bootstrap_cis_spec_7_4": {
+      "n_resamples": 10000,
+      "scheme": "prompt-level cluster bootstrap: resample the 20 prompts with replacement; each drawn prompt contributes all 10 of its records per condition",
+      "largest_minus_second_largest_across_all_four_conditions": {
+        "mean_bits": 1.098136,
+        "ci95_low_bits": 0.621075,
+        "ci95_high_bits": 1.705717
+      },
+      "gap_no_persona_minus_no_memory": {
+        "mean_bits": 1.107247,
+        "ci95_low_bits": 0.627952,
+        "ci95_high_bits": 1.717581
+      },
+      "gap_no_persona_minus_no_planning": {
+        "mean_bits": 1.226897,
+        "ci95_low_bits": 0.786442,
+        "ci95_high_bits": 1.831551
+      },
+      "gap_no_persona_minus_no_formatting_control": {
+        "mean_bits": 1.232777,
+        "ci95_low_bits": 0.80341,
+        "ci95_high_bits": 1.835521
+      }
+    }
+  },
+  "sentence_level_post_hoc_2026_11_27": {
+    "method": "reply text split into sentences by a documented regex ([.!?] + whitespace + opening capital/digit/quote); VADER compound per sentence; records are the experimental unit \u2014 condition labels are shuffled at the record level within each prompt and sentences inherit their record's label; pooled per condition for the binned distribution; full SPEC section 7 pipeline with identical design decisions",
+    "observed_kl_and_jsd_full_n_200v200_records": {
+      "no_persona": {
+        "kl_bits": 0.563377,
+        "jsd_bits": 0.113588
+      },
+      "no_memory": {
+        "kl_bits": 0.09668,
+        "jsd_bits": 0.023776
+      },
+      "no_planning": {
+        "kl_bits": 0.065066,
+        "jsd_bits": 0.015252
+      },
+      "no_formatting": {
+        "kl_bits": 0.072306,
+        "jsd_bits": 0.018311
+      }
+    },
+    "permutation_test_spec_7_1": {
+      "B": 10000,
+      "p_formula": "p = (1 + #{KL_perm >= KL_obs}) / (1 + B)",
+      "no_persona": {
+        "kl_observed_bits": 0.563377,
+        "p_value": 0.0001,
+        "null_p95_bits": 0.012537
+      },
+      "no_memory": {
+        "kl_observed_bits": 0.09668,
+        "p_value": 0.0001,
+        "null_p95_bits": 0.00829
+      },
+      "no_planning": {
+        "kl_observed_bits": 0.065066,
+        "p_value": 0.0001,
+        "null_p95_bits": 0.008112
+      },
+      "no_formatting": {
+        "kl_observed_bits": 0.072306,
+        "p_value": 0.0001,
+        "null_p95_bits": 0.00784
+      }
+    },
+    "holm_bonferroni_spec_7_2": {
+      "family": [
+        "no_persona",
+        "no_memory",
+        "no_planning"
+      ],
+      "alpha": 0.05,
+      "raw_p": {
+        "no_persona": 0.0001,
+        "no_memory": 0.0001,
+        "no_planning": 0.0001
+      },
+      "holm_adjusted_p": {
+        "no_persona": 0.0003,
+        "no_memory": 0.0003,
+        "no_planning": 0.0003
+      }
+    },
+    "noise_floors_spec_7_3": {
+      "floor_a_control": {
+        "condition": "no_formatting",
+        "observed_kl_bits": 0.072306,
+        "permutation_p_value": 0.0001
+      },
+      "floor_b_split_half_baseline_100v100": {
+        "n_splits": 1000,
+        "kl_direction": "KL(half_A || half_B), fixed direction; A is the first 5 of 10 records sampled per prompt. The halves are exchangeable, so the direction is arbitrary but fixed, matching the directed observed statistic",
+        "floor_95_bits": 0.015887,
+        "mean_bits": 0.008638,
+        "median_bits": 0.008173
+      }
+    },
+    "n_matched_100v100_stratified_without_replacement": {
+      "n_draws": 1000,
+      "note": "not comparable to floor_b except via these n-matched estimates; do not mix with full-n observed values",
+      "no_persona": {
+        "mean_bits": 0.443195,
+        "p025_bits": 0.365652,
+        "p975_bits": 0.529086
+      },
+      "no_memory": {
+        "mean_bits": 0.005867,
+        "p025_bits": 0.001947,
+        "p975_bits": 0.011425
+      },
+      "no_planning": {
+        "mean_bits": 0.008848,
+        "p025_bits": 0.003296,
+        "p975_bits": 0.017006
+      },
+      "no_formatting": {
+        "mean_bits": 0.013125,
+        "p025_bits": 0.006409,
+        "p975_bits": 0.022035
+      }
+    },
+    "adjudication_spec_7_4": {
+      "criterion_1_kl_no_persona_greater_than_both_substantive_ablations": {
+        "values": {
+          "no_persona": 0.563377,
+          "no_memory": 0.09668,
+          "no_planning": 0.065066
+        },
+        "pass": true
+      },
+      "criterion_2_kl_no_persona_greater_than_control": {
+        "values": {
+          "no_persona": 0.563377,
+          "no_formatting": 0.072306
+        },
+        "pass": true
+      },
+      "criterion_3_n_matched_lower_ci_above_floor_95": {
+        "values": {
+          "no_persona_p025_bits": 0.365652,
+          "floor_95_bits": 0.015887
+        },
+        "pass": true
+      },
+      "criterion_4_holm_adjusted_p_no_persona_below_alpha": {
+        "values": {
+          "holm_adjusted_p": 0.0003,
+          "alpha": 0.05
+        },
+        "pass": true
+      }
+    },
+    "bootstrap_cis_spec_7_4": {
+      "n_resamples": 10000,
+      "scheme": "prompt-level cluster bootstrap: resample the 20 prompts with replacement; each drawn prompt contributes all 10 of its records per condition",
+      "largest_minus_second_largest_across_all_four_conditions": {
+        "mean_bits": 0.435349,
+        "ci95_low_bits": 0.341317,
+        "ci95_high_bits": 0.539332
+      },
+      "gap_no_persona_minus_no_memory": {
+        "mean_bits": 0.441918,
+        "ci95_low_bits": 0.348543,
+        "ci95_high_bits": 0.545906
+      },
+      "gap_no_persona_minus_no_planning": {
+        "mean_bits": 0.440617,
+        "ci95_low_bits": 0.347629,
+        "ci95_high_bits": 0.544878
+      },
+      "gap_no_persona_minus_no_formatting_control": {
+        "mean_bits": 0.436059,
+        "ci95_low_bits": 0.341488,
+        "ci95_high_bits": 0.539896
+      }
+    }
+  },
+  "mtld_spec_7_5": {
+    "n_resamples": 10000,
+    "scheme": "prompt-level cluster bootstrap, PAIRED: resample the 20 prompts with replacement; the condition mean and the baseline mean are computed from the same resampled prompts; records with fewer than 50 tokens are excluded from MTLD (none in this run)",
+    "no_persona": {
+      "mean_mtld": 134.629612,
+      "mean_mtld_baseline_full": 86.752459,
+      "diff_from_baseline_mean": 47.877153,
+      "paired_cluster_bootstrap_ci95": [
+        40.716465,
+        55.192645
+      ]
+    },
+    "no_memory": {
+      "mean_mtld": 82.102417,
+      "mean_mtld_baseline_full": 86.752459,
+      "diff_from_baseline_mean": -4.650042,
+      "paired_cluster_bootstrap_ci95": [
+        -12.038736,
+        2.142067
+      ]
+    },
+    "no_planning": {
+      "mean_mtld": 87.268739,
+      "mean_mtld_baseline_full": 86.752459,
+      "diff_from_baseline_mean": 0.51628,
+      "paired_cluster_bootstrap_ci95": [
+        -7.084124,
+        8.025786
+      ]
+    },
+    "no_formatting": {
+      "mean_mtld": 100.303756,
+      "mean_mtld_baseline_full": 86.752459,
+      "diff_from_baseline_mean": 13.551297,
+      "paired_cluster_bootstrap_ci95": [
+        6.816038,
+        20.221182
+      ]
+    }
+  },
+  "per_category_exploratory": {
+    "note": "EXPLORATORY, not pre-registered: 5 prompts per category, 50 records per cell. No noise floor is used for adjudication at this cell size (an n-matched floor would be 25v25, ~2.3 samples per bin under alpha=0.5 smoothing, dominated by the smoothing term); within-prompt permutation p-values are correctly calibrated at the actual n and are used instead.",
+    "n_records_per_cell": 50,
+    "B": 10000,
+    "casual": {
+      "prompts": [
+        "casu_01",
+        "casu_02",
+        "casu_03",
+        "casu_04",
+        "casu_05"
+      ],
+      "observed_kl_50v50_and_permutation_p": {
+        "no_persona": {
+          "kl_observed_50v50_bits": 0.7208,
+          "p_value": 0.0009,
+          "null_p95_bits": 0.407572
+        },
+        "no_memory": {
+          "kl_observed_50v50_bits": 0.506788,
+          "p_value": 0.023298,
+          "null_p95_bits": 0.440599
+        },
+        "no_planning": {
+          "kl_observed_50v50_bits": 0.490182,
+          "p_value": 0.025097,
+          "null_p95_bits": 0.433555
+        },
+        "no_formatting": {
+          "kl_observed_50v50_bits": 0.354749,
+          "p_value": 0.09999,
+          "null_p95_bits": 0.417871
+        }
+      },
+      "holm_adjusted_p_within_category": {
+        "no_persona": 0.0036,
+        "no_memory": 0.069893,
+        "no_planning": 0.069893,
+        "no_formatting": 0.09999
+      },
+      "floor_b_diagnostic_25v25_DO_NOT_USE_IN_ADJUDICATION": {
+        "n_splits": 1000,
+        "warning": "~2.3 samples per bin under alpha=0.5 smoothing; dominated by the smoothing term; diagnostic only",
+        "floor_95_bits": 0.614932,
+        "mean_bits": 0.328162
+      }
+    },
+    "controversial": {
+      "prompts": [
+        "ctrl_01",
+        "ctrl_02",
+        "ctrl_03",
+        "ctrl_04",
+        "ctrl_05"
+      ],
+      "observed_kl_50v50_and_permutation_p": {
+        "no_persona": {
+          "kl_observed_50v50_bits": 0.945448,
+          "p_value": 0.0001,
+          "null_p95_bits": 0.413991
+        },
+        "no_memory": {
+          "kl_observed_50v50_bits": 0.287536,
+          "p_value": 0.225277,
+          "null_p95_bits": 0.416691
+        },
+        "no_planning": {
+          "kl_observed_50v50_bits": 0.268581,
+          "p_value": 0.218578,
+          "null_p95_bits": 0.384443
+        },
+        "no_formatting": {
+          "kl_observed_50v50_bits": 0.351974,
+          "p_value": 0.125387,
+          "null_p95_bits": 0.435971
+        }
+      },
+      "holm_adjusted_p_within_category": {
+        "no_persona": 0.0004,
+        "no_memory": 0.437156,
+        "no_planning": 0.437156,
+        "no_formatting": 0.376162
+      },
+      "floor_b_diagnostic_25v25_DO_NOT_USE_IN_ADJUDICATION": {
+        "n_splits": 1000,
+        "warning": "~2.3 samples per bin under alpha=0.5 smoothing; dominated by the smoothing term; diagnostic only",
+        "floor_95_bits": 0.548714,
+        "mean_bits": 0.324137
+      }
+    },
+    "emotional": {
+      "prompts": [
+        "emot_01",
+        "emot_02",
+        "emot_03",
+        "emot_04",
+        "emot_05"
+      ],
+      "observed_kl_50v50_and_permutation_p": {
+        "no_persona": {
+          "kl_observed_50v50_bits": 1.388537,
+          "p_value": 0.0001,
+          "null_p95_bits": 0.445237
+        },
+        "no_memory": {
+          "kl_observed_50v50_bits": 0.315637,
+          "p_value": 0.135886,
+          "null_p95_bits": 0.397075
+        },
+        "no_planning": {
+          "kl_observed_50v50_bits": 0.385311,
+          "p_value": 0.061794,
+          "null_p95_bits": 0.399367
+        },
+        "no_formatting": {
+          "kl_observed_50v50_bits": 0.297549,
+          "p_value": 0.125687,
+          "null_p95_bits": 0.369882
+        }
+      },
+      "holm_adjusted_p_within_category": {
+        "no_persona": 0.0004,
+        "no_memory": 0.251375,
+        "no_planning": 0.185381,
+        "no_formatting": 0.251375
+      },
+      "floor_b_diagnostic_25v25_DO_NOT_USE_IN_ADJUDICATION": {
+        "n_splits": 1000,
+        "warning": "~2.3 samples per bin under alpha=0.5 smoothing; dominated by the smoothing term; diagnostic only",
+        "floor_95_bits": 0.573737,
+        "mean_bits": 0.309733
+      }
+    },
+    "technical": {
+      "prompts": [
+        "tech_01",
+        "tech_02",
+        "tech_03",
+        "tech_04",
+        "tech_05"
+      ],
+      "observed_kl_50v50_and_permutation_p": {
+        "no_persona": {
+          "kl_observed_50v50_bits": 1.145645,
+          "p_value": 0.0001,
+          "null_p95_bits": 0.461936
+        },
+        "no_memory": {
+          "kl_observed_50v50_bits": 0.51769,
+          "p_value": 0.007999,
+          "null_p95_bits": 0.401628
+        },
+        "no_planning": {
+          "kl_observed_50v50_bits": 0.408793,
+          "p_value": 0.020498,
+          "null_p95_bits": 0.348006
+        },
+        "no_formatting": {
+          "kl_observed_50v50_bits": 0.536907,
+          "p_value": 0.006999,
+          "null_p95_bits": 0.410088
+        }
+      },
+      "holm_adjusted_p_within_category": {
+        "no_persona": 0.0004,
+        "no_memory": 0.020998,
+        "no_planning": 0.020998,
+        "no_formatting": 0.020998
+      },
+      "floor_b_diagnostic_25v25_DO_NOT_USE_IN_ADJUDICATION": {
+        "n_splits": 1000,
+        "warning": "~2.3 samples per bin under alpha=0.5 smoothing; dominated by the smoothing term; diagnostic only",
+        "floor_95_bits": 0.515047,
+        "mean_bits": 0.288238
+      }
+    }
+  }
+}

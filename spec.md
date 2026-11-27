@@ -378,6 +378,8 @@ The following are written by the human author (with their own assistant) and are
 | Thinking mode disabled globally. | Otherwise `no_planning` is unfalsifiable. |
 | `k = 10` samples per prompt added (the proposal implied one generation per prompt per condition). | n = 20 per condition is too small to estimate a sentiment distribution; KL would be dominated by sampling noise. |
 | Second noise floor (split-half baseline) added alongside the control. | The control is an intervention, not pure noise. |
+| Sentence-level sentiment variant reported alongside document-level (2026-11-27, POST-HOC). | The 30-output manual spot-check gave raw agreement 0.267 and Cohen's kappa 0.000, with zero VADER neutral labels; document-level compound saturates on 104–160-word replies (345/1000 records with \|compound\| > 0.9; only 14 in the neutral band). Document-level remains the primary (pre-registered) analysis; the sentence-level analysis is not pre-specified and must not be described as pre-specified anywhere. |
+| Section 6.4 message length reported as word count and character count instead of model-token count (2026-11-27). | The model tokenizer is not available in the analysis environment; word and character counts are exact for the rendered text. User-message lengths added to the same table so that `no_memory`'s user-side removal is quantified alongside the system-side removals. |
 
 *(Append any post-freeze change here with a UTC timestamp and reason.)*
 
