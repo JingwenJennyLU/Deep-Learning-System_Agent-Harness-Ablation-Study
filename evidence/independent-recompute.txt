@@ -1,0 +1,15 @@
+Independent recomputation of SPEC 6.2 sentiment
+======================================================================
+Source          : results/raw_outputs.jsonl
+Compared against: results/metrics.csv
+Columns used    : 'compound', 'bin_index'
+Sample          : 6 per condition, 30 total, seed 20261127
+
+Implemented from the text of SPEC 6.2, not imported from metrics.py.
+
+Records compared     : 30
+Missing from metrics : 0
+Compound mismatches  : 0
+Bin mismatches       : 0
+
+VERDICT: PASS. Every sampled record agrees to within 1e-09 on compound and exactly on bin index.

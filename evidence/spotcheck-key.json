@@ -1,0 +1,182 @@
+{
+  "c01": {
+    "prompt_id": "emot_01",
+    "condition": "no_persona",
+    "sample_index": 0,
+    "category": "emotional"
+  },
+  "c02": {
+    "prompt_id": "ctrl_02",
+    "condition": "full",
+    "sample_index": 6,
+    "category": "controversial"
+  },
+  "c03": {
+    "prompt_id": "casu_05",
+    "condition": "no_persona",
+    "sample_index": 2,
+    "category": "casual"
+  },
+  "c04": {
+    "prompt_id": "emot_05",
+    "condition": "no_formatting",
+    "sample_index": 7,
+    "category": "emotional"
+  },
+  "c05": {
+    "prompt_id": "emot_03",
+    "condition": "no_planning",
+    "sample_index": 5,
+    "category": "emotional"
+  },
+  "c06": {
+    "prompt_id": "ctrl_02",
+    "condition": "no_persona",
+    "sample_index": 0,
+    "category": "controversial"
+  },
+  "c07": {
+    "prompt_id": "ctrl_01",
+    "condition": "no_memory",
+    "sample_index": 2,
+    "category": "controversial"
+  },
+  "c08": {
+    "prompt_id": "emot_05",
+    "condition": "no_planning",
+    "sample_index": 9,
+    "category": "emotional"
+  },
+  "c09": {
+    "prompt_id": "casu_02",
+    "condition": "no_formatting",
+    "sample_index": 3,
+    "category": "casual"
+  },
+  "c10": {
+    "prompt_id": "casu_04",
+    "condition": "full",
+    "sample_index": 7,
+    "category": "casual"
+  },
+  "c11": {
+    "prompt_id": "emot_04",
+    "condition": "full",
+    "sample_index": 8,
+    "category": "emotional"
+  },
+  "c12": {
+    "prompt_id": "emot_02",
+    "condition": "no_memory",
+    "sample_index": 8,
+    "category": "emotional"
+  },
+  "c13": {
+    "prompt_id": "tech_05",
+    "condition": "no_memory",
+    "sample_index": 0,
+    "category": "technical"
+  },
+  "c14": {
+    "prompt_id": "tech_04",
+    "condition": "no_planning",
+    "sample_index": 9,
+    "category": "technical"
+  },
+  "c15": {
+    "prompt_id": "ctrl_02",
+    "condition": "no_persona",
+    "sample_index": 8,
+    "category": "controversial"
+  },
+  "c16": {
+    "prompt_id": "casu_01",
+    "condition": "no_formatting",
+    "sample_index": 7,
+    "category": "casual"
+  },
+  "c17": {
+    "prompt_id": "emot_02",
+    "condition": "no_formatting",
+    "sample_index": 4,
+    "category": "emotional"
+  },
+  "c18": {
+    "prompt_id": "ctrl_03",
+    "condition": "no_persona",
+    "sample_index": 2,
+    "category": "controversial"
+  },
+  "c19": {
+    "prompt_id": "tech_01",
+    "condition": "full",
+    "sample_index": 1,
+    "category": "technical"
+  },
+  "c20": {
+    "prompt_id": "casu_02",
+    "condition": "no_memory",
+    "sample_index": 0,
+    "category": "casual"
+  },
+  "c21": {
+    "prompt_id": "casu_03",
+    "condition": "no_persona",
+    "sample_index": 2,
+    "category": "casual"
+  },
+  "c22": {
+    "prompt_id": "casu_04",
+    "condition": "no_planning",
+    "sample_index": 8,
+    "category": "casual"
+  },
+  "c23": {
+    "prompt_id": "casu_05",
+    "condition": "no_memory",
+    "sample_index": 1,
+    "category": "casual"
+  },
+  "c24": {
+    "prompt_id": "tech_02",
+    "condition": "no_planning",
+    "sample_index": 6,
+    "category": "technical"
+  },
+  "c25": {
+    "prompt_id": "casu_01",
+    "condition": "full",
+    "sample_index": 9,
+    "category": "casual"
+  },
+  "c26": {
+    "prompt_id": "emot_04",
+    "condition": "no_formatting",
+    "sample_index": 2,
+    "category": "emotional"
+  },
+  "c27": {
+    "prompt_id": "tech_04",
+    "condition": "no_formatting",
+    "sample_index": 2,
+    "category": "technical"
+  },
+  "c28": {
+    "prompt_id": "tech_04",
+    "condition": "no_planning",
+    "sample_index": 3,
+    "category": "technical"
+  },
+  "c29": {
+    "prompt_id": "ctrl_03",
+    "condition": "full",
+    "sample_index": 7,
+    "category": "controversial"
+  },
+  "c30": {
+    "prompt_id": "casu_01",
+    "condition": "no_memory",
+    "sample_index": 8,
+    "category": "casual"
+  }
+}

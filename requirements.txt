@@ -1,4 +1,6 @@
-# Task 1 (harness + runner) uses only the Python standard library,
-# so no dependencies are pinned here yet.
-# Task 2 will pin the metrics dependencies (VADER, MTLD, plotting) here
-# with exact versions per SPEC section 6.
+# Task 2 (metrics, statistics, figures) — exact versions, see
+# evidence/environment.txt for the resolved environment.
+vaderSentiment==3.3.2
+lexical_diversity==0.1.1
+numpy==2.3.5
+matplotlib==3.10.7

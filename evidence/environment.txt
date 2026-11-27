@@ -1,0 +1,18 @@
+Resolved environment for metrics/stats/plots (Task 2)
+generated: 2026-11-27 (UTC)
+
+platform: macOS-27.2.1-arm64-arm-64bit-Mach-O
+python: 3.13.9 (/opt/miniconda3/bin/python3)
+
+pinned dependencies (exact versions, see requirements.txt):
+  vaderSentiment==3.3.2
+  lexical_diversity==0.1.1
+  numpy==2.3.5
+  matplotlib==3.10.7
+
+notes:
+  - lexical_diversity 0.1.1 emits a pkg_resources deprecation UserWarning
+    on import (harmless; the MTLD TTR threshold of 0.72 is hard-coded in
+    the library, matching SPEC 6.3 'default threshold 0.72').
+  - vaderSentiment is lexicon-only (no model), so VADER scores are fully
+    deterministic; no seed is needed for the sentiment metric.

@@ -1,0 +1,25 @@
+metrics preflight (SPEC section 6 gate)
+input: results/raw_outputs.jsonl
+record count: 1000 (expected 1000)  PASS
+unique (prompt_id, condition, sample_index) triples: 1000 (expected 1000)  PASS
+records with has_reasoning_content == true: 0 (expected 0)  PASS
+PREFLIGHT PASSED
+wrote results/metrics.csv (1000 rows)
+
+MTLD exclusion counts per condition (SPEC 6.3):
+  full            excluded   0/200 (0.0%)
+  no_formatting   excluded   0/200 (0.0%)
+  no_memory       excluded   0/200 (0.0%)
+  no_persona      excluded   0/200 (0.0%)
+  no_planning     excluded   0/200 (0.0%)
+
+Confound table per condition (SPEC 6.4):
+  condition        completion_tokens_mean    completion_tokens_sd         word_count_mean           word_count_sd  finish_reason_length_c     had_think_tag_count  has_reasoning_content_  system_message_token_l  system_message_token_l
+  full                            169.350                  17.834                 139.500                  14.396                       0                       0                       0                     348                    1992
+  no_formatting                   177.405                  18.551                 138.105                  14.676                       0                       0                       0                     306                    1756
+  no_memory                       167.910                  17.152                 140.535                  13.957                       0                       0                       0                     348                    1992
+  no_persona                      158.585                  13.420                 134.015                  11.607                       0                       0                       0                     100                     553
+  no_planning                     169.765                  16.203                 141.910                  12.828                       0                       0                       0                     319                    1834
+
+  (system-message lengths: whitespace word count and character count of the rendered system message; the model tokenizer is not
+   available in this environment. See the report for this choice.)

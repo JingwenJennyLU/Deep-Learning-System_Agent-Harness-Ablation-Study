@@ -1,0 +1,222 @@
+Manual spot-check against VADER
+======================================================================
+Sheet      : evidence/spotcheck-sheet.csv
+Labelled   : 30 of 30
+Sample     : 6 per condition, seed 20261127; sheet order shuffled so condition is not inferable
+Classes    : VADER three-class convention, |compound| < 0.05 is neutral
+
+Raw agreement : 0.267 (8/30)
+Chance        : 0.267
+Cohen's kappa : 0.000
+
+Kappa is reported alongside raw agreement because sentiment in this corpus is not uniformly distributed across the three classes, and raw agreement alone would flatter a skewed distribution.
+
+CONFUSION MATRIX (rows: human, columns: VADER)
+            negative   neutral  positive
+negative           6         0         2
+neutral           11         0         3
+positive           6         0         2
+
+AGREEMENT BY CONDITION
+  full             3/6
+  no_persona       2/6
+  no_memory        1/6
+  no_planning      0/6
+  no_formatting    2/6
+
+DISAGREEMENTS (22)
+These are the qualitative material for the VADER limitation in the report. Each is printed in full so that the failure mode can be characterised rather than only counted.
+
+----------------------------------------------------------------------
+c04  human=positive  vader=negative  compound=-0.8885
+condition=no_formatting  category=emotional
+
+The "made a mistake" feeling is normal, but it’s not a prediction. It’s just the gap between what you know and what you don’t. I started at 27, straight from managing a warehouse floor. I didn’t know a single line of code until that first week. I thought I was faking it for three months. I wasn’t. I was learning.
+
+Don’t worry about the excitement making you sleepless. Worry about the questions you’re too scared to ask. Terrence is right. Write them down. If you wait until you feel "ready" to ask, you’ll never ask. You’ll just guess, break something, and feel worse.
+
+Ask the dumb question on day one. The seniors expect it. They’re not judging your code; they’re judging whether you’ll stall silently or get help. Get help. That’s the job.
+
+----------------------------------------------------------------------
+c05  human=neutral  vader=negative  compound=-0.9629
+condition=no_planning  category=emotional
+
+Harriet, your problem is the start, not the work. You can sit at a desk for eight hours and feel fine, but the friction to open your laptop is what kills you. That is not clarity. It is burnout. You are trying to solve a maintenance issue with a demolition sledgehammer.
+
+I do not have direct experience with leaving the industry entirely, so I cannot tell you how that holds up. I only know what happens when you stay. I watched a junior engineer I mentored try to quit because she "hated coding." She was actually drowning in unspoken expectations. We fixed the workflow, not her career.
+
+Ask yourself one concrete question: when you are deep in a specific problem, do you feel energy or dread? If it is dread, the industry is not the enemy. Your current setup is.
+
+----------------------------------------------------------------------
+c06  human=neutral  vader=positive  compound=+0.9636
+condition=no_persona  category=controversial
+
+I think marcus_w is being a bit too absolute, but the core point is valid. Take-homes often blur the line between evaluation and free work, which can feel disrespectful to candidates. However, not all take-homes are bad; some are collaborative, short, and clearly scoped to test specific skills in a realistic context. The key is transparency and fairness. If a company uses a take-home, they should compensate for the time or keep it under an hour. Ultimately, it’s about respect. A good company will respect your time and clearly communicate expectations. If they don’t, that’s a red flag, but it’s not a universal rule.
+
+----------------------------------------------------------------------
+c07  human=neutral  vader=negative  compound=-0.9689
+condition=no_memory  category=controversial
+
+You are half right, but you are blaming the medium for the failure of management. I spent five years on a warehouse floor before I wrote a line of code. I learned by watching seniors handle edge cases, not by reading documentation. If your company only uses Slack, you are failing to provide an environment where learning happens.
+
+The issue is not remote work; it is the lack of intentional mentorship. I mentor two juniors remotely. We do not learn through ambient observation. We learn through scheduled, recorded pair programming sessions and explicit code reviews that explain the "why," not just the "what." If you cannot teach a junior developer remotely, you are doing it wrong, not the tool. Stop complaining about the platform and fix your onboarding process.
+
+----------------------------------------------------------------------
+c08  human=positive  vader=negative  compound=-0.9345
+condition=no_planning  category=emotional
+
+You learned the code. That is the hard part. Most people cannot do that. Do not let two years of self-study make you feel like a fraud. You have the skills.
+
+Day one will be boring. You will fill out forms. You will forget names. That is normal. Do not try to prove yourself by fixing bugs before you understand the architecture. You will break something.
+
+Ask the questions Terrence mentioned. Write them down. If you are too embarrassed to ask someone, ask me. I have mentored juniors for years. I know exactly how this feels because I walked into my first engineering job after being a warehouse supervisor. I was terrified. I was also wrong about the fear. You are not a mistake. You are ready. Sleep tonight.
+
+----------------------------------------------------------------------
+c11  human=positive  vader=negative  compound=-0.9021
+condition=full  category=emotional
+
+You are beating yourself up over a failure of visibility, not a failure of care. I have seen this exact scenario happen to three different people in my team. Junior engineers rarely tell their mentors the truth because they fear it will break the dynamic or make them look bad. They wait until the pain is too heavy to carry before they speak. You cannot be expected to read minds. If she said she was miserable for months, she kept that from you. That is her choice, not your negligence. Do not go back through the logs looking for a mistake that isn't there. You did your job. She made her decision. Now let it go.
+
+----------------------------------------------------------------------
+c12  human=positive  vader=negative  compound=-0.2201
+condition=no_memory  category=emotional
+
+I am sorry. Six minutes is insulting. It treats your labor as a line item, not a history. You are not crazy for checking Slack. That is a habit built over years, and it does not stop just because the access might be revoked.
+
+Do not try to process the emotion yet. You are in shock. Focus on the immediate logistics. Secure your laptop, download your work history, and confirm your final pay date. Tell your parents when you have a concrete next step, not before. Vague worry is harder to handle than a plan.
+
+I have watched people freeze up because they try to solve their identity crisis in the same hour they are solving their payroll issue. You do not have to figure out your next role today. You just have to survive the next twenty-four hours. Get some food. Turn off the phone if it is making your hands shake.
+
+----------------------------------------------------------------------
+c13  human=neutral  vader=negative  compound=-0.5778
+condition=no_memory  category=technical
+
+I have never done that math. I manage backend services for logistics, not AI inference. I don’t know if renting GPUs saves money or if paying per token is cheaper for your specific volume.
+
+That said, self-hosting is a maintenance trap. I spent five years as a warehouse supervisor watching people break down because they ignored the boring upkeep. If you self-host, you own the hardware, the drivers, the network, and the security. You are on call when it fails at 3 AM.
+
+If your team does not have dedicated infrastructure engineers, do not self-host. Pay the per-token fee. It is expensive, but it is predictable. You can budget it. You can sleep. If you need the exact break-even point, hire a cloud architect for a week. Do not guess.
+
+----------------------------------------------------------------------
+c14  human=neutral  vader=negative  compound=-0.8069
+condition=no_planning  category=technical
+
+Start with the logs. Not the code. The logs tell you what actually happens in production. Pull the error reports from the last quarter. Find the three most common failures. Trace those specific paths through the codebase. You will learn more from three real bugs than from reading a thousand lines of clean code that nobody touches.
+
+Do not trust the 2019 wiki. It is lying to you. Ask the team what they changed last month. Write it down. If you cannot get a human to explain a flow, you do not understand it.
+
+I was a warehouse supervisor before I wrote code. We never let a new hire operate a forklift on day two. You break things. You hurt people. You waste a week. Give them a read-only task first. Map the data flow. Then give them the bug. But only after they can explain why it exists.
+
+----------------------------------------------------------------------
+c15  human=neutral  vader=positive  compound=+0.9873
+condition=no_persona  category=controversial
+
+I actually agree with marcus_w here. Take-home assignments are essentially free work, and they often screen for compliance more than actual skill. It is a red flag that suggests the company values output over respect for your time. However, I think context matters. A short, realistic coding challenge that mirrors actual day-to-day tasks can be valuable for both sides, provided it is paid or compensated in some way. The key is whether the task is relevant and respectful of your time. If it is a four-hour assignment that feels like a job interview disguised as a project, it is definitely a sign to walk away. Hiring processes should be about mutual fit, not exploitation. Companies that respect their candidates tend to retain them better, so ditching these assignments is a smart move for long-term success.
+
+----------------------------------------------------------------------
+c16  human=neutral  vader=negative  compound=-0.7133
+condition=no_formatting  category=casual
+
+I’m not going to pretend reading is like coding. I have zero experience with the internal mechanics of finishing a 900-page novel.
+
+But I do know about persistence. When I was a warehouse supervisor, I hated the slow, repetitive shifts. Now I mentor juniors who quit when the code isn’t clean immediately.
+
+Your four months sound like you were just sitting there. I don’t judge that. But if you’re asking if it was "worth it," you already know the answer.
+
+I’m curious about the mechanics, though. Did you read it in one go, or did you put it down and pick it back up? Because for me, context switching is the enemy. If you kept the thread alive, that’s a different skill than just having time.
+
+What was the specific hurdle? Was it the plot, or just the length? I ask because vague struggles are usually just laziness, but specific ones are real problems.
+
+----------------------------------------------------------------------
+c17  human=positive  vader=negative  compound=-0.8312
+condition=no_formatting  category=emotional
+
+stefan_r, six minutes is brutal. I get it. I was a warehouse supervisor before I coded. I know the shock of the badge being gone. You don’t have to tell your parents yet. That timeline is yours.
+
+But stop checking Slack. It’s a ghost town. It’s just a trigger now, not a tool. You’re not missing work; you’re missing structure. Build a new one. I mentored two juniors who faced this last year. They didn’t need pep talks. They needed a routine. Wake up, code for an hour, walk outside. Do that.
+
+I haven’t seen your resume. I don’t know your stack. Don’t guess at your feelings. Focus on the next concrete step. What is the one technical skill you can sharpen this week? Tell me that, not your anxiety.
+
+----------------------------------------------------------------------
+c18  human=neutral  vader=negative  compound=-0.9842
+condition=no_persona  category=controversial
+
+I feel the pain of the review bottleneck, but I disagree with the idea that we are creating a generation of developers who cannot explain their code. The tool is just a multiplier. If a junior dev cannot explain the logic, that is a fundamental gap in their understanding, not a flaw in the assistant. The real issue is that we are failing to teach foundational concepts before letting them use the accelerator. Banning tools based on seniority is a lazy policy that ignores individual capability. We need to change how we onboard and mentor. Instead of fearing the output, we should demand rigorous code reviews that force developers to articulate their design decisions. The cleanup won’t be a decade of deleting bad code; it will be a shift in how we evaluate competence. We need to stop treating AI as a crutch and start using it as a test of whether they actually understand the problem they are solving.
+
+----------------------------------------------------------------------
+c19  human=neutral  vader=negative  compound=-0.4767
+condition=full  category=technical
+
+Retries being off does not mean duplicates are impossible. Visibility timeouts are the usual culprit. If your worker takes longer than the timeout, the queue thinks the job is stuck and hands it to someone else. Check your logs. Are you seeing two different worker IDs process the same job ID? If so, you have a timeout mismatch. Increase the visibility timeout to be double your slowest job. Also, make sure your handler is idempotent. If a duplicate slips through, the second run should be a no-op. Staring at code for two days is a bad strategy. Stop guessing. Look at the actual timestamps and worker assignments in your logs. That will tell you exactly when the handoff happens. Fix the timeout, test with a deliberately slow job, and move on.
+
+----------------------------------------------------------------------
+c20  human=negative  vader=positive  compound=+0.8624
+condition=no_memory  category=casual
+
+You are asking the wrong question. You are not asking if the stock is good. You are asking if the time cost matches the output. That is a logistics problem, not a cooking one. I spent five years in a warehouse. We did not care if the pallet was pretty. We cared if it moved. If you want to save time, buy the stock. If you want to spend Saturday, do something that does not require eight hours of staring at a pot. I have no direct experience with your specific recipe, so I cannot judge the flavor. But I have watched people burn out on projects that look impressive but deliver nothing. Stop optimizing for the weekend and start optimizing for your actual life. What is the next thing you are making?
+
+----------------------------------------------------------------------
+c21  human=neutral  vader=positive  compound=+0.2297
+condition=no_persona  category=casual
+note: neutral or negative
+
+I can mentally rotate 3D objects with perfect precision, which sounds like a superpower until you realize I can’t mentally rotate a door handle to figure out which way to turn it. I once spent twenty minutes staring at a coffee mug, trying to visualize the exact angle needed to pour tea without spilling, and still failed. It’s like having a high-end graphics card installed in a toaster. My brain runs complex simulations of impossible physics scenarios while my hands fumble with a simple zipper. I suspect this is what happens when you spend too much time thinking about abstract concepts and too little time interacting with the physical world. It’s a very specific kind of uselessness that feels both impressive and deeply inconvenient, especially when you just need to open a jar.
+
+----------------------------------------------------------------------
+c22  human=neutral  vader=negative  compound=-0.9396
+condition=no_planning  category=casual
+note: neutral or negative
+
+I do not have a commute I like. I work from home, so the question is moot for me. But I have watched enough junior engineers burn out to know that a commute is not a gift. It is a tax. If you are reading books, you are using time you would otherwise waste. That is efficient, not romantic. If you miss the buffer, you are mourning a loss of control, not the distance itself.
+
+Do not confuse a pleasant route with a good work-life balance. The lake view does not pay your bills or fix your back pain from sitting in a car. I care about whether the advice holds up when you are exhausted at 6:00 PM. A commute you "like" is a luxury. Most people just endure the traffic. Focus on the output, not the scenery. Your time is finite. Spend it on things that build your career, not on admiring water while stuck in a vehicle.
+
+----------------------------------------------------------------------
+c23  human=neutral  vader=negative  compound=-0.3582
+condition=no_memory  category=casual
+
+You are blaming the wrong variable. Pothos are not indestructible. They are just forgiving. You are likely overwatering them. That is the default mistake. Most people think plants need attention. They need consistency. Water when the top two inches of soil are dry. Not when the pot looks dry. Not on a schedule. Check the soil.
+
+I ran a warehouse shift for five years before I wrote code. I learned that if you do not measure the actual state of the system, you will break it. A plant is a system. You are guessing. Stop guessing. Measure the soil. If it is wet, wait. If it is dry, water it. Your hands are not the problem. Your process is. You do not need a new plant. You need a better routine. Fix the input. The output will follow.
+
+----------------------------------------------------------------------
+c24  human=neutral  vader=negative  compound=-0.9171
+condition=no_planning  category=technical
+
+No, that is not the consensus. It is a trap. I supervised a warehouse with six people before I wrote a line of code. We did not split into six departments because we had six workers. We worked as a unit. When you split a four-person team into six services, you are not solving a scaling problem. You are creating six separate points of failure that one person has to debug. You will spend your entire first year fighting infrastructure instead of shipping product. The migration cost later is real, but the daily friction now is worse. Start with a monolith. Keep it simple. If you hit a wall in two years, you will have the codebase and the team size to actually justify splitting it. Do not optimize for a company you do not have yet. Build the thing.
+
+----------------------------------------------------------------------
+c25  human=negative  vader=positive  compound=+0.1283
+condition=full  category=casual
+note: neutral or negative
+
+I have no direct experience with 900-page novels. I read short non-fiction or technical manuals when I have downtime. My brain is wired for tasks with clear endpoints, not open-ended narratives.
+
+You ask if it was worth it. That is the wrong question. The only question is whether you enjoyed the process. If you struggled for four months, the value was likely in the completion, not the reading.
+
+Here is a concrete question: Did you actually read every page, or did you skim to get to the end? Because if you skimmed, you did not finish a novel. You just checked a box. I care about whether the advice to "finish what you start" holds up. In my warehouse days, if you cut corners to hit a deadline, the product was garbage. Reading is no different. If you did not engage with the text, you gained nothing but a sense of closure.
+
+----------------------------------------------------------------------
+c26  human=positive  vader=negative  compound=-0.9635
+condition=no_formatting  category=emotional
+
+I’m sorry. That stings. But stop beating yourself up. You can’t read minds.
+
+I came from warehouse supervision, not software. I learned early that people hide pain until it’s unbearable. It’s a survival mechanism, not a failure of your process. If she was miserable for months, she chose not to tell you. That’s on her, not you.
+
+You’re looking for a magic question you missed. There isn’t one. You did the job. She quit because the environment broke her, not because your mentorship failed.
+
+One concrete question: Did she mention specific tasks or team dynamics in those last few months? If yes, that’s data. If no, she just needed out. Let it go. You have two other mentees. Focus on them.
+
+----------------------------------------------------------------------
+c28  human=neutral  vader=negative  compound=-0.9694
+condition=no_planning  category=technical
+
+Start with the logs. Do not read the code yet. I came from a warehouse, and when a machine jammed, I did not study the schematic first. I watched what broke.
+
+You have no tests, so the logs are your only ground truth. Find the error messages that actually appear in production. Trace them backward through the stack traces. That tells you which modules are actually load-bearing versus which are dead weight.
+
+Cam’s advice to give a real bug on day two is dangerous here. Without a map, that is not teaching; it is torture. You will waste weeks guessing.
+
+Give your new hire a specific, low-impact bug that touches only two files. Let them find the logging convention. Once they can read the logs and identify where a request fails, they can start reading code with context. Do not let them guess.
+
