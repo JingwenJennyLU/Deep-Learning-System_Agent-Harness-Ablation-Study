@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-11-27T19:57:49Z",
+  "generated_utc": "2026-11-27T21:01:21Z",
   "primary_analysis": "document-level VADER compound on the full reply text (frozen SPEC section 6.2)",
   "post_hoc_note": "sentence_level_post_hoc_2026_11_27 is a POST-HOC robustness analysis added 2026-11-27 after the 30-output spot-check diagnosed document-level saturation; it is not pre-registered and must not be described as pre-specified anywhere",
   "inputs": {
@@ -325,6 +325,44 @@
         41,
         5
       ]
+    }
+  },
+  "sentence_structure_post_hoc": {
+    "note": "per-record means over the 200 records per condition; neutral_band_share_bin5 = share of that condition's sentences in bin 5 (|compound| < 0.05); POST-HOC 2026-11-27",
+    "full": {
+      "n_sentences_total": 3076,
+      "mean_sentences_per_reply": 15.38,
+      "mean_tokens_per_sentence": 9.4268,
+      "neutral_band_share_bin5": 0.513979
+    },
+    "no_persona": {
+      "n_sentences_total": 1652,
+      "mean_sentences_per_reply": 8.26,
+      "mean_tokens_per_sentence": 16.7627,
+      "neutral_band_share_bin5": 0.28632
+    },
+    "no_memory": {
+      "n_sentences_total": 3045,
+      "mean_sentences_per_reply": 15.225,
+      "mean_tokens_per_sentence": 9.626,
+      "neutral_band_share_bin5": 0.514614
+    },
+    "no_planning": {
+      "n_sentences_total": 3072,
+      "mean_sentences_per_reply": 15.36,
+      "mean_tokens_per_sentence": 9.5906,
+      "neutral_band_share_bin5": 0.5
+    },
+    "no_formatting": {
+      "n_sentences_total": 3382,
+      "mean_sentences_per_reply": 16.91,
+      "mean_tokens_per_sentence": 8.4437,
+      "neutral_band_share_bin5": 0.547014
+    },
+    "pooled_all_conditions": {
+      "n_sentences_total": 14227,
+      "mean_sentences_per_reply": 14.227,
+      "neutral_band_share_bin5": 0.492514
     }
   },
   "document_level_primary": {

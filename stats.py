@@ -601,6 +601,34 @@ def compute_all(records: list[dict], rows: list[dict]) -> dict:
     sent_pooled = [sum(sent_occ[c][i] for c in conditions)
                    for i in range(N_BINS)]
 
+    # sentence structure per condition (POST-HOC 2026-11-27): per-record
+    # means over the 200 records of that condition; neutral_band_share is the
+    # share of that condition's sentences in bin 5 (|compound| < 0.05)
+    sent_struct = {}
+    by_cond: dict[str, list[tuple[float, float]]] = {c: [] for c in conditions}
+    for rec, r in zip(records, rows):
+        by_cond[rec["condition"]].append(
+            (float(r["n_sentences"]), float(r["token_count"])))
+    for c in conditions:
+        pairs = by_cond[c]
+        n_sent = [ps for ps, _ in pairs]
+        toks = [tk for _, tk in pairs]
+        tps = [t / ns if ns > 0 else float("nan") for t, ns in zip(toks, n_sent)]
+        sent_struct[c] = {
+            "n_sentences_total": sent_n[c],
+            "mean_sentences_per_reply": round(float(np.mean(n_sent)), 4),
+            "mean_tokens_per_sentence": round(float(np.mean(tps)), 4),
+            "neutral_band_share_bin5": round(sent_occ[c][5] / sent_n[c], 6),
+        }
+    all_pairs = [p for v in by_cond.values() for p in v]
+    sent_struct["pooled_all_conditions"] = {
+        "n_sentences_total": sum(sent_n[c] for c in conditions),
+        "mean_sentences_per_reply": round(
+            float(np.mean([ps for ps, _ in all_pairs])), 4),
+        "neutral_band_share_bin5": round(
+            sum(sent_occ[c][5] for c in conditions) / sum(sent_n[c] for c in conditions), 6),
+    }
+
     doc_res = run_level_pipeline("doc", data, {
         "permutation": SEEDS["document_permutation"],
         "floor_b": SEEDS["document_floor_b"],
@@ -648,6 +676,13 @@ def compute_all(records: list[dict], rows: list[dict]) -> dict:
             "pooled_all_sentences": sent_pooled,
             "n_sentences_per_condition": sent_n,
             "per_condition": sent_occ,
+        },
+        "sentence_structure_post_hoc": {
+            "note": ("per-record means over the 200 records per condition; "
+                     "neutral_band_share_bin5 = share of that condition's "
+                     "sentences in bin 5 (|compound| < 0.05); POST-HOC "
+                     "2026-11-27"),
+            **sent_struct,
         },
         "document_level_primary": doc_res,
         "sentence_level_post_hoc_2026_11_27": {
