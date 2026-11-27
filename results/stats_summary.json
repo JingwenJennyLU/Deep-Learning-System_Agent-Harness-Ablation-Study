@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-11-27T21:01:21Z",
+  "generated_utc": "2026-11-27T23:03:26Z",
   "primary_analysis": "document-level VADER compound on the full reply text (frozen SPEC section 6.2)",
   "post_hoc_note": "sentence_level_post_hoc_2026_11_27 is a POST-HOC robustness analysis added 2026-11-27 after the 30-output spot-check diagnosed document-level saturation; it is not pre-registered and must not be described as pre-specified anywhere",
   "inputs": {
@@ -434,7 +434,7 @@
       },
       "floor_b_split_half_baseline_100v100": {
         "n_splits": 1000,
-        "kl_direction": "KL(half_A || half_B), fixed direction; A is the first 5 of 10 records sampled per prompt. The halves are exchangeable, so the direction is arbitrary but fixed, matching the directed observed statistic",
+        "kl_direction": "KL(half_A || half_B), fixed direction; A is the first 5 of 10 records sampled per prompt, i.e. 100 records per half overall (100v100, SPEC 7.3: 200 baseline samples, 5 per prompt into each of two halves of 100). The halves are exchangeable, so the direction is arbitrary but fixed, matching the directed observed statistic",
         "floor_95_bits": 0.239805,
         "mean_bits": 0.127169,
         "median_bits": 0.118068
@@ -605,7 +605,7 @@
       },
       "floor_b_split_half_baseline_100v100": {
         "n_splits": 1000,
-        "kl_direction": "KL(half_A || half_B), fixed direction; A is the first 5 of 10 records sampled per prompt. The halves are exchangeable, so the direction is arbitrary but fixed, matching the directed observed statistic",
+        "kl_direction": "KL(half_A || half_B), fixed direction; A is the first 5 of 10 records sampled per prompt, i.e. 100 records per half overall (100v100, SPEC 7.3: 200 baseline samples, 5 per prompt into each of two halves of 100). The halves are exchangeable, so the direction is arbitrary but fixed, matching the directed observed statistic",
         "floor_95_bits": 0.015887,
         "mean_bits": 0.008638,
         "median_bits": 0.008173

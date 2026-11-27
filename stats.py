@@ -137,8 +137,9 @@ def split_half_kl_distribution(baseline_per_prompt: list[np.ndarray],
                                n_splits: int, seed: int) -> np.ndarray:
     """Floor B (SPEC 7.3), directed: per split, per prompt, 5 of the 10
     baseline records (arbitrary half, call it A) go to P and the remaining
-    5 to Q. The 5/5 split is drawn INDEPENDENTLY per prompt. KL(A || B) per
-    split; the halves are exchangeable."""
+    5 to Q — i.e. 100 vs 100 records overall (10 per prompt x 20 prompts,
+    5 per prompt into each half). The 5/5 split is drawn INDEPENDENTLY per
+    prompt. KL(A || B) per split; the halves are exchangeable."""
     n_prompts = len(baseline_per_prompt)
     rng = np.random.default_rng(seed)
     perms = np.argsort(
@@ -361,11 +362,14 @@ def run_level_pipeline(level: str, data: dict, seed_map: dict) -> dict:
         },
         "floor_b_split_half_baseline_100v100": {
             "n_splits": N_FLOOR_B_SPLITS,
-            "kl_direction": ("KL(half_A || half_B), fixed direction; A is the "
-                             "first 5 of 10 records sampled per prompt. The "
-                             "halves are exchangeable, so the direction is "
-                             "arbitrary but fixed, matching the directed "
-                             "observed statistic"),
+            "kl_direction": ("KL(half_A || half_B), fixed direction; A is "
+                             "the first 5 of 10 records sampled per prompt, "
+                             "i.e. 100 records per half overall (100v100, "
+                             "SPEC 7.3: 200 baseline samples, 5 per prompt "
+                             "into each of two halves of 100). The halves are "
+                             "exchangeable, so the direction is arbitrary "
+                             "but fixed, matching the directed observed "
+                             "statistic"),
             "floor_95_bits": round(float(np.percentile(floor_b, 95)), 6),
             "mean_bits": round(float(np.mean(floor_b)), 6),
             "median_bits": round(float(np.median(floor_b)), 6),
