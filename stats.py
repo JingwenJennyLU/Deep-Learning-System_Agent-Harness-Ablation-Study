@@ -174,15 +174,23 @@ def n_matched_kl_distribution(baseline_per_prompt: list[np.ndarray],
     return _smoothed_kl_rows(p_counts, q_counts)
 
 
-def bootstrap_cluster_kl(baseline_sums: np.ndarray, ablation_sums: np.ndarray,
-                         n_resamples: int, seed: int) -> np.ndarray:
-    """Prompt-level cluster bootstrap for one ablation: resample the 20
-    prompts with replacement; each drawn prompt contributes all 10 of its
-    records (pre-summed per prompt)."""
+def bootstrap_cluster_kl_matrix(sums: dict, n_resamples: int,
+                                seed: int) -> dict:
+    """Prompt-level cluster bootstrap, ONE-STAGE (SPEC 7.4): resample the 20
+    prompts with replacement; for EACH resample, all ablation KLs are computed
+    on the SAME draw, so every pairwise gap and the largest-minus-second gap
+    are paired differences. Note by design: the SPEC 7.5 MTLD bootstrap is
+    TWO-STAGE (it additionally resamples records within each drawn prompt);
+    the two procedures differ by design, not by oversight."""
     rng = np.random.default_rng(seed)
-    idx = rng.integers(0, baseline_sums.shape[0], size=(n_resamples, baseline_sums.shape[0]))
-    return _smoothed_kl_rows(ablation_sums[idx].sum(axis=1),
-                             baseline_sums[idx].sum(axis=1))
+    n_prompts = sums[BASELINE].shape[0]
+    idx = rng.integers(0, n_prompts, size=(n_resamples, n_prompts))
+    q = sums[BASELINE][idx].sum(axis=1)
+    out = {}
+    for c in ABLATIONS:
+        p = sums[c][idx].sum(axis=1)
+        out[c] = _smoothed_kl_rows(p, q)
+    return out
 
 
 def bootstrap_mtld_diff(baseline_per_prompt: np.ndarray,
@@ -295,11 +303,16 @@ def run_level_pipeline(level: str, data: dict, seed_map: dict) -> dict:
     out: dict = {}
 
     # --- observed KL / JSD at full n (200 vs 200 records) ---
+    # Pooled 11-bin functional, exactly as SPEC 6.2 defines it and exactly
+    # the functional the permutation null, floors, n-matched draws and
+    # bootstrap below are computed under (do NOT compute over the 20x11
+    # per-prompt matrix: that is a different functional and its p-value
+    # would be invalid).
     observed = {}
     kl_unrounded = {}
     for c in ABLATIONS:
-        p_vec = sums[c]
-        q_vec = sums[BASELINE]
+        p_vec = sums[c].sum(axis=0)
+        q_vec = sums[BASELINE].sum(axis=0)
         p = p_vec + SMOOTHING_ALPHA; p = p / p.sum()
         q = q_vec + SMOOTHING_ALPHA; q = q / q.sum()
         m = 0.5 * (p + q)
@@ -405,23 +418,30 @@ def run_level_pipeline(level: str, data: dict, seed_map: dict) -> dict:
     }
 
     # --- prompt-level cluster bootstrap CIs (SPEC 7.4) ---
-    kl_boot = {c: bootstrap_cluster_kl(
-        sums[BASELINE], sums[c], N_BOOTSTRAP,
-        s("bootstrap", c)) for c in ABLATIONS}
+    # --- prompt-level cluster bootstrap CIs (SPEC 7.4) ---
+    # One shared resample stream: every gap below is a PAIRED difference.
+    kl_boot = bootstrap_cluster_kl_matrix(sums, N_BOOTSTRAP,
+                                          s("bootstrap", "all_conditions_shared_draws"))
     stack = np.stack([kl_boot[c] for c in ABLATIONS], axis=1)
     ordered = np.sort(stack, axis=1)
     gap_largest = ordered[:, -1] - ordered[:, -2]
-    kp_boot = kl_boot["no_persona"]
+    cis = {
+        "largest_minus_second_largest_across_all_four_conditions": _ci(gap_largest),
+    }
+    for i, a in enumerate(ABLATIONS):
+        for b in ABLATIONS[i + 1:]:
+            suffix = "_control" if b == "no_formatting" else ""
+            cis[f"gap_{a}_minus_{b}{suffix}"] = _ci(kl_boot[a] - kl_boot[b])
     out["bootstrap_cis_spec_7_4"] = {
         "n_resamples": N_BOOTSTRAP,
-        "scheme": ("prompt-level cluster bootstrap: resample the 20 prompts "
-                   "with replacement; each drawn prompt contributes all 10 "
-                   "of its records per condition"),
-        "largest_minus_second_largest_across_all_four_conditions": _ci(gap_largest),
-        "gap_no_persona_minus_no_memory": _ci(kp_boot - kl_boot["no_memory"]),
-        "gap_no_persona_minus_no_planning": _ci(kp_boot - kl_boot["no_planning"]),
-        "gap_no_persona_minus_no_formatting_control":
-            _ci(kp_boot - kl_boot["no_formatting"]),
+        "scheme": ("prompt-level cluster bootstrap, one-stage: resample the 20 "
+                   "prompts with replacement; each drawn prompt contributes all "
+                   "10 of its records per condition; ALL condition KLs are "
+                   "computed on the same draw, so every gap is a paired "
+                   "difference. The SPEC 7.5 MTLD bootstrap is two-stage "
+                   "(records additionally resampled within each drawn prompt); "
+                   "the two procedures differ by design, not by oversight"),
+        **cis,
     }
     return out
 
@@ -483,7 +503,8 @@ def per_category(data: dict) -> dict:
             perm_res[c] = {"kl_observed_50v50_bits": kl_obs[c],
                            "p_value": round(p, 6),
                            "null_p95_bits": round(float(np.percentile(dist, 95)), 6)}
-        adj = holm_bonferroni(raw_p)
+        sub_raw = [perm_res[c]["p_value"] for c in SUBSTANTIVE_ABLATIONS]
+        adj = holm_bonferroni(sub_raw)
         # 25v25 split-half diagnostic (NOT for adjudication)
         f25 = split_half_kl_distribution(
             [doc[BASELINE][i] for i in idxs], N_FLOOR_B_SPLITS,
@@ -493,7 +514,15 @@ def per_category(data: dict) -> dict:
             "prompts": [data["prompt_ids"][i] for i in idxs],
             "observed_kl_50v50_and_permutation_p": perm_res,
             "holm_adjusted_p_within_category": {
-                c: round(adj[i], 6) for i, c in enumerate(ABLATIONS)},
+                "family": SUBSTANTIVE_ABLATIONS,
+                "note": ("family is the three substantive ablations, matching "
+                         "SPEC 7.2; the control is a reference, not a "
+                         "hypothesis under test, and is reported alongside "
+                         "but outside the family (decision 2026-11-27)"),
+                "holm_adjusted_p": {c: round(adj[i], 6)
+                                    for i, c in enumerate(SUBSTANTIVE_ABLATIONS)},
+                "control_no_formatting_raw_p_outside_family":
+                    perm_res["no_formatting"]["p_value"]},
             "floor_b_diagnostic_25v25_DO_NOT_USE_IN_ADJUDICATION": {
                 "n_splits": N_FLOOR_B_SPLITS,
                 "warning": ("~2.3 samples per bin under alpha=0.5 smoothing; "
@@ -514,10 +543,13 @@ def mtld_block(data: dict) -> dict:
     n_prompts = data["n_prompts"]
     base = np.array([data["mtld"][BASELINE][i] for i in range(n_prompts)])
     out: dict = {"n_resamples": N_BOOTSTRAP,
-                 "scheme": ("prompt-level cluster bootstrap, PAIRED: resample "
-                            "the 20 prompts with replacement; the condition "
-                            "mean and the baseline mean are computed from the "
-                            "same resampled prompts; records with fewer than "
+                 "scheme": ("prompt-level cluster bootstrap, TWO-STAGE, PAIRED: "
+                            "resample the 20 prompts with replacement, then "
+                            "resample records within each drawn prompt; the "
+                            "condition mean and the baseline mean are computed "
+                            "from the same resampled prompts and records. "
+                            "This differs by design from the one-stage "
+                            "SPEC 7.4 KL bootstrap. Records with fewer than "
                             "50 tokens are excluded from MTLD (none in this "
                             "run)")}
     for c in ABLATIONS:
@@ -555,6 +587,19 @@ def compute_all(records: list[dict], rows: list[dict]) -> dict:
             if r["condition"] == c:
                 v[metrics.bin_index(metrics.compound_score(metrics.clean_text(r)))] += 1
         per_cond_occ[c] = [int(x) for x in v]
+
+    # sentence-level bin occupancy (POST-HOC), pooled per condition over all
+    # of that condition's records' sentences
+    sent_occ = {}
+    sent_n = {}
+    for c in conditions:
+        occ = np.zeros(N_BINS)
+        for i in range(data["n_prompts"]):
+            occ += data["sent"][c][i].sum(axis=0)
+        sent_occ[c] = [int(x) for x in occ]
+        sent_n[c] = int(occ.sum())
+    sent_pooled = [sum(sent_occ[c][i] for c in conditions)
+                   for i in range(N_BINS)]
 
     doc_res = run_level_pipeline("doc", data, {
         "permutation": SEEDS["document_permutation"],
@@ -595,6 +640,14 @@ def compute_all(records: list[dict], rows: list[dict]) -> dict:
             "bin_edges": BIN_EDGES,
             "pooled_all_1000_records": [int(x) for x in pooled],
             "per_condition": per_cond_occ,
+        },
+        "sentence_level_bin_occupancy_post_hoc": {
+            "bin_edges": BIN_EDGES,
+            "note": ("pooled per condition over all of that condition's "
+                     "records' sentences (POST-HOC 2026-11-27)"),
+            "pooled_all_sentences": sent_pooled,
+            "n_sentences_per_condition": sent_n,
+            "per_condition": sent_occ,
         },
         "document_level_primary": doc_res,
         "sentence_level_post_hoc_2026_11_27": {

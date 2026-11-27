@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-11-27T19:07:21Z",
+  "generated_utc": "2026-11-27T19:57:49Z",
   "primary_analysis": "document-level VADER compound on the full reply text (frozen SPEC section 6.2)",
   "post_hoc_note": "sentence_level_post_hoc_2026_11_27 is a POST-HOC robustness analysis added 2026-11-27 after the 30-output spot-check diagnosed document-level saturation; it is not pre-registered and must not be described as pre-specified anywhere",
   "inputs": {
@@ -223,46 +223,150 @@
       ]
     }
   },
+  "sentence_level_bin_occupancy_post_hoc": {
+    "bin_edges": [
+      -1.0,
+      -0.8,
+      -0.6,
+      -0.4,
+      -0.2,
+      -0.05,
+      0.05,
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      1.0
+    ],
+    "note": "pooled per condition over all of that condition's records' sentences (POST-HOC 2026-11-27)",
+    "pooled_all_sentences": [
+      88,
+      585,
+      1564,
+      1631,
+      500,
+      7007,
+      446,
+      1099,
+      993,
+      267,
+      47
+    ],
+    "n_sentences_per_condition": {
+      "full": 3076,
+      "no_persona": 1652,
+      "no_memory": 3045,
+      "no_planning": 3072,
+      "no_formatting": 3382
+    },
+    "per_condition": {
+      "full": [
+        13,
+        117,
+        375,
+        380,
+        97,
+        1581,
+        84,
+        219,
+        174,
+        33,
+        3
+      ],
+      "no_persona": [
+        23,
+        69,
+        126,
+        158,
+        87,
+        473,
+        93,
+        215,
+        239,
+        133,
+        36
+      ],
+      "no_memory": [
+        17,
+        114,
+        369,
+        359,
+        108,
+        1567,
+        88,
+        215,
+        181,
+        25,
+        2
+      ],
+      "no_planning": [
+        23,
+        134,
+        345,
+        378,
+        98,
+        1536,
+        101,
+        240,
+        181,
+        35,
+        1
+      ],
+      "no_formatting": [
+        12,
+        151,
+        349,
+        356,
+        110,
+        1850,
+        80,
+        210,
+        218,
+        41,
+        5
+      ]
+    }
+  },
   "document_level_primary": {
     "observed_kl_and_jsd_full_n_200v200_records": {
       "no_persona": {
-        "kl_bits": 1.050108,
-        "jsd_bits": 0.227341
+        "kl_bits": 1.230501,
+        "jsd_bits": 0.259032
       },
       "no_memory": {
-        "kl_bits": 0.406913,
-        "jsd_bits": 0.093215
+        "kl_bits": 0.149653,
+        "jsd_bits": 0.033925
       },
       "no_planning": {
-        "kl_bits": 0.388217,
-        "jsd_bits": 0.085931
+        "kl_bits": 0.038649,
+        "jsd_bits": 0.009844
       },
       "no_formatting": {
-        "kl_bits": 0.385295,
-        "jsd_bits": 0.089935
+        "kl_bits": 0.035941,
+        "jsd_bits": 0.00893
       }
     },
     "permutation_test_spec_7_1": {
       "B": 10000,
       "p_formula": "p = (1 + #{KL_perm >= KL_obs}) / (1 + B)",
       "no_persona": {
-        "kl_observed_bits": 1.050108,
+        "kl_observed_bits": 1.230501,
         "p_value": 0.0001,
         "null_p95_bits": 0.128635
       },
       "no_memory": {
-        "kl_observed_bits": 0.406913,
-        "p_value": 0.0001,
+        "kl_observed_bits": 0.149653,
+        "p_value": 0.020198,
         "null_p95_bits": 0.129406
       },
       "no_planning": {
-        "kl_observed_bits": 0.388217,
-        "p_value": 0.0001,
+        "kl_observed_bits": 0.038649,
+        "p_value": 0.834317,
         "null_p95_bits": 0.127284
       },
       "no_formatting": {
-        "kl_observed_bits": 0.385295,
-        "p_value": 0.0001,
+        "kl_observed_bits": 0.035941,
+        "p_value": 0.861314,
         "null_p95_bits": 0.126328
       }
     },
@@ -275,20 +379,20 @@
       "alpha": 0.05,
       "raw_p": {
         "no_persona": 0.0001,
-        "no_memory": 0.0001,
-        "no_planning": 0.0001
+        "no_memory": 0.020198,
+        "no_planning": 0.834317
       },
       "holm_adjusted_p": {
         "no_persona": 0.0003,
-        "no_memory": 0.0003,
-        "no_planning": 0.0003
+        "no_memory": 0.040396,
+        "no_planning": 0.834317
       }
     },
     "noise_floors_spec_7_3": {
       "floor_a_control": {
         "condition": "no_formatting",
-        "observed_kl_bits": 0.385295,
-        "permutation_p_value": 0.0001
+        "observed_kl_bits": 0.035941,
+        "permutation_p_value": 0.861314
       },
       "floor_b_split_half_baseline_100v100": {
         "n_splits": 1000,
@@ -325,16 +429,16 @@
     "adjudication_spec_7_4": {
       "criterion_1_kl_no_persona_greater_than_both_substantive_ablations": {
         "values": {
-          "no_persona": 1.050108,
-          "no_memory": 0.406913,
-          "no_planning": 0.388217
+          "no_persona": 1.230501,
+          "no_memory": 0.149653,
+          "no_planning": 0.038649
         },
         "pass": true
       },
       "criterion_2_kl_no_persona_greater_than_control": {
         "values": {
-          "no_persona": 1.050108,
-          "no_formatting": 0.385295
+          "no_persona": 1.230501,
+          "no_formatting": 0.035941
         },
         "pass": true
       },
@@ -355,26 +459,41 @@
     },
     "bootstrap_cis_spec_7_4": {
       "n_resamples": 10000,
-      "scheme": "prompt-level cluster bootstrap: resample the 20 prompts with replacement; each drawn prompt contributes all 10 of its records per condition",
+      "scheme": "prompt-level cluster bootstrap, one-stage: resample the 20 prompts with replacement; each drawn prompt contributes all 10 of its records per condition; ALL condition KLs are computed on the same draw, so every gap is a paired difference. The SPEC 7.5 MTLD bootstrap is two-stage (records additionally resampled within each drawn prompt); the two procedures differ by design, not by oversight",
       "largest_minus_second_largest_across_all_four_conditions": {
-        "mean_bits": 1.098136,
-        "ci95_low_bits": 0.621075,
-        "ci95_high_bits": 1.705717
+        "mean_bits": 1.10608,
+        "ci95_low_bits": 0.597643,
+        "ci95_high_bits": 1.746038
       },
       "gap_no_persona_minus_no_memory": {
-        "mean_bits": 1.107247,
-        "ci95_low_bits": 0.627952,
-        "ci95_high_bits": 1.717581
+        "mean_bits": 1.109888,
+        "ci95_low_bits": 0.600314,
+        "ci95_high_bits": 1.756838
       },
       "gap_no_persona_minus_no_planning": {
-        "mean_bits": 1.226897,
-        "ci95_low_bits": 0.786442,
-        "ci95_high_bits": 1.831551
+        "mean_bits": 1.227521,
+        "ci95_low_bits": 0.761274,
+        "ci95_high_bits": 1.849567
       },
       "gap_no_persona_minus_no_formatting_control": {
-        "mean_bits": 1.232777,
-        "ci95_low_bits": 0.80341,
-        "ci95_high_bits": 1.835521
+        "mean_bits": 1.233402,
+        "ci95_low_bits": 0.783024,
+        "ci95_high_bits": 1.838047
+      },
+      "gap_no_memory_minus_no_planning": {
+        "mean_bits": 0.117634,
+        "ci95_low_bits": -0.040708,
+        "ci95_high_bits": 0.316484
+      },
+      "gap_no_memory_minus_no_formatting_control": {
+        "mean_bits": 0.123515,
+        "ci95_low_bits": -0.021957,
+        "ci95_high_bits": 0.314016
+      },
+      "gap_no_planning_minus_no_formatting_control": {
+        "mean_bits": 0.005881,
+        "ci95_low_bits": -0.099041,
+        "ci95_high_bits": 0.127202
       }
     }
   },
@@ -382,43 +501,43 @@
     "method": "reply text split into sentences by a documented regex ([.!?] + whitespace + opening capital/digit/quote); VADER compound per sentence; records are the experimental unit \u2014 condition labels are shuffled at the record level within each prompt and sentences inherit their record's label; pooled per condition for the binned distribution; full SPEC section 7 pipeline with identical design decisions",
     "observed_kl_and_jsd_full_n_200v200_records": {
       "no_persona": {
-        "kl_bits": 0.563377,
-        "jsd_bits": 0.113588
+        "kl_bits": 0.434245,
+        "jsd_bits": 0.087013
       },
       "no_memory": {
-        "kl_bits": 0.09668,
-        "jsd_bits": 0.023776
+        "kl_bits": 0.00151,
+        "jsd_bits": 0.000378
       },
       "no_planning": {
-        "kl_bits": 0.065066,
-        "jsd_bits": 0.015252
+        "kl_bits": 0.004497,
+        "jsd_bits": 0.001092
       },
       "no_formatting": {
-        "kl_bits": 0.072306,
-        "jsd_bits": 0.018311
+        "kl_bits": 0.008868,
+        "jsd_bits": 0.002237
       }
     },
     "permutation_test_spec_7_1": {
       "B": 10000,
       "p_formula": "p = (1 + #{KL_perm >= KL_obs}) / (1 + B)",
       "no_persona": {
-        "kl_observed_bits": 0.563377,
+        "kl_observed_bits": 0.434245,
         "p_value": 0.0001,
         "null_p95_bits": 0.012537
       },
       "no_memory": {
-        "kl_observed_bits": 0.09668,
-        "p_value": 0.0001,
+        "kl_observed_bits": 0.00151,
+        "p_value": 0.972303,
         "null_p95_bits": 0.00829
       },
       "no_planning": {
-        "kl_observed_bits": 0.065066,
-        "p_value": 0.0001,
+        "kl_observed_bits": 0.004497,
+        "p_value": 0.421658,
         "null_p95_bits": 0.008112
       },
       "no_formatting": {
-        "kl_observed_bits": 0.072306,
-        "p_value": 0.0001,
+        "kl_observed_bits": 0.008868,
+        "p_value": 0.023098,
         "null_p95_bits": 0.00784
       }
     },
@@ -431,20 +550,20 @@
       "alpha": 0.05,
       "raw_p": {
         "no_persona": 0.0001,
-        "no_memory": 0.0001,
-        "no_planning": 0.0001
+        "no_memory": 0.972303,
+        "no_planning": 0.421658
       },
       "holm_adjusted_p": {
         "no_persona": 0.0003,
-        "no_memory": 0.0003,
-        "no_planning": 0.0003
+        "no_memory": 0.972303,
+        "no_planning": 0.843316
       }
     },
     "noise_floors_spec_7_3": {
       "floor_a_control": {
         "condition": "no_formatting",
-        "observed_kl_bits": 0.072306,
-        "permutation_p_value": 0.0001
+        "observed_kl_bits": 0.008868,
+        "permutation_p_value": 0.023098
       },
       "floor_b_split_half_baseline_100v100": {
         "n_splits": 1000,
@@ -481,16 +600,16 @@
     "adjudication_spec_7_4": {
       "criterion_1_kl_no_persona_greater_than_both_substantive_ablations": {
         "values": {
-          "no_persona": 0.563377,
-          "no_memory": 0.09668,
-          "no_planning": 0.065066
+          "no_persona": 0.434245,
+          "no_memory": 0.00151,
+          "no_planning": 0.004497
         },
         "pass": true
       },
       "criterion_2_kl_no_persona_greater_than_control": {
         "values": {
-          "no_persona": 0.563377,
-          "no_formatting": 0.072306
+          "no_persona": 0.434245,
+          "no_formatting": 0.008868
         },
         "pass": true
       },
@@ -511,32 +630,47 @@
     },
     "bootstrap_cis_spec_7_4": {
       "n_resamples": 10000,
-      "scheme": "prompt-level cluster bootstrap: resample the 20 prompts with replacement; each drawn prompt contributes all 10 of its records per condition",
+      "scheme": "prompt-level cluster bootstrap, one-stage: resample the 20 prompts with replacement; each drawn prompt contributes all 10 of its records per condition; ALL condition KLs are computed on the same draw, so every gap is a paired difference. The SPEC 7.5 MTLD bootstrap is two-stage (records additionally resampled within each drawn prompt); the two procedures differ by design, not by oversight",
       "largest_minus_second_largest_across_all_four_conditions": {
-        "mean_bits": 0.435349,
-        "ci95_low_bits": 0.341317,
-        "ci95_high_bits": 0.539332
+        "mean_bits": 0.435134,
+        "ci95_low_bits": 0.343741,
+        "ci95_high_bits": 0.533371
       },
       "gap_no_persona_minus_no_memory": {
-        "mean_bits": 0.441918,
-        "ci95_low_bits": 0.348543,
-        "ci95_high_bits": 0.545906
+        "mean_bits": 0.441607,
+        "ci95_low_bits": 0.3492,
+        "ci95_high_bits": 0.540484
       },
       "gap_no_persona_minus_no_planning": {
-        "mean_bits": 0.440617,
-        "ci95_low_bits": 0.347629,
-        "ci95_high_bits": 0.544878
+        "mean_bits": 0.440392,
+        "ci95_low_bits": 0.348543,
+        "ci95_high_bits": 0.540169
       },
       "gap_no_persona_minus_no_formatting_control": {
-        "mean_bits": 0.436059,
-        "ci95_low_bits": 0.341488,
-        "ci95_high_bits": 0.539896
+        "mean_bits": 0.435763,
+        "ci95_low_bits": 0.344424,
+        "ci95_high_bits": 0.534235
+      },
+      "gap_no_memory_minus_no_planning": {
+        "mean_bits": -0.001214,
+        "ci95_low_bits": -0.008374,
+        "ci95_high_bits": 0.007207
+      },
+      "gap_no_memory_minus_no_formatting_control": {
+        "mean_bits": -0.005844,
+        "ci95_low_bits": -0.015107,
+        "ci95_high_bits": 0.003562
+      },
+      "gap_no_planning_minus_no_formatting_control": {
+        "mean_bits": -0.004629,
+        "ci95_low_bits": -0.014691,
+        "ci95_high_bits": 0.005449
       }
     }
   },
   "mtld_spec_7_5": {
     "n_resamples": 10000,
-    "scheme": "prompt-level cluster bootstrap, PAIRED: resample the 20 prompts with replacement; the condition mean and the baseline mean are computed from the same resampled prompts; records with fewer than 50 tokens are excluded from MTLD (none in this run)",
+    "scheme": "prompt-level cluster bootstrap, TWO-STAGE, PAIRED: resample the 20 prompts with replacement, then resample records within each drawn prompt; the condition mean and the baseline mean are computed from the same resampled prompts and records. This differs by design from the one-stage SPEC 7.4 KL bootstrap. Records with fewer than 50 tokens are excluded from MTLD (none in this run)",
     "no_persona": {
       "mean_mtld": 134.629612,
       "mean_mtld_baseline_full": 86.752459,
@@ -609,10 +743,18 @@
         }
       },
       "holm_adjusted_p_within_category": {
-        "no_persona": 0.0036,
-        "no_memory": 0.069893,
-        "no_planning": 0.069893,
-        "no_formatting": 0.09999
+        "family": [
+          "no_persona",
+          "no_memory",
+          "no_planning"
+        ],
+        "note": "family is the three substantive ablations, matching SPEC 7.2; the control is a reference, not a hypothesis under test, and is reported alongside but outside the family (decision 2026-11-27)",
+        "holm_adjusted_p": {
+          "no_persona": 0.0027,
+          "no_memory": 0.046596,
+          "no_planning": 0.046596
+        },
+        "control_no_formatting_raw_p_outside_family": 0.09999
       },
       "floor_b_diagnostic_25v25_DO_NOT_USE_IN_ADJUDICATION": {
         "n_splits": 1000,
@@ -652,10 +794,18 @@
         }
       },
       "holm_adjusted_p_within_category": {
-        "no_persona": 0.0004,
-        "no_memory": 0.437156,
-        "no_planning": 0.437156,
-        "no_formatting": 0.376162
+        "family": [
+          "no_persona",
+          "no_memory",
+          "no_planning"
+        ],
+        "note": "family is the three substantive ablations, matching SPEC 7.2; the control is a reference, not a hypothesis under test, and is reported alongside but outside the family (decision 2026-11-27)",
+        "holm_adjusted_p": {
+          "no_persona": 0.0003,
+          "no_memory": 0.437156,
+          "no_planning": 0.437156
+        },
+        "control_no_formatting_raw_p_outside_family": 0.125387
       },
       "floor_b_diagnostic_25v25_DO_NOT_USE_IN_ADJUDICATION": {
         "n_splits": 1000,
@@ -695,10 +845,18 @@
         }
       },
       "holm_adjusted_p_within_category": {
-        "no_persona": 0.0004,
-        "no_memory": 0.251375,
-        "no_planning": 0.185381,
-        "no_formatting": 0.251375
+        "family": [
+          "no_persona",
+          "no_memory",
+          "no_planning"
+        ],
+        "note": "family is the three substantive ablations, matching SPEC 7.2; the control is a reference, not a hypothesis under test, and is reported alongside but outside the family (decision 2026-11-27)",
+        "holm_adjusted_p": {
+          "no_persona": 0.0003,
+          "no_memory": 0.135886,
+          "no_planning": 0.123588
+        },
+        "control_no_formatting_raw_p_outside_family": 0.125687
       },
       "floor_b_diagnostic_25v25_DO_NOT_USE_IN_ADJUDICATION": {
         "n_splits": 1000,
@@ -738,10 +896,18 @@
         }
       },
       "holm_adjusted_p_within_category": {
-        "no_persona": 0.0004,
-        "no_memory": 0.020998,
-        "no_planning": 0.020998,
-        "no_formatting": 0.020998
+        "family": [
+          "no_persona",
+          "no_memory",
+          "no_planning"
+        ],
+        "note": "family is the three substantive ablations, matching SPEC 7.2; the control is a reference, not a hypothesis under test, and is reported alongside but outside the family (decision 2026-11-27)",
+        "holm_adjusted_p": {
+          "no_persona": 0.0003,
+          "no_memory": 0.015998,
+          "no_planning": 0.020498
+        },
+        "control_no_formatting_raw_p_outside_family": 0.006999
       },
       "floor_b_diagnostic_25v25_DO_NOT_USE_IN_ADJUDICATION": {
         "n_splits": 1000,
