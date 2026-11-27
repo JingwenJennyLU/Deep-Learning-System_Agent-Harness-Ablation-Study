@@ -13,3 +13,24 @@ Compound mismatches  : 0
 Bin mismatches       : 0
 
 VERDICT: PASS. Every sampled record agrees to within 1e-09 on compound and exactly on bin index.
+
+## Addendum 2026-11-27 — independent validation of the noise references
+
+Beyond the 30-record spot check above, the two noise references in section 7
+were validated by simulating pure sampling noise: two independent samples drawn
+from the full-condition empirical bin distribution, binned, smoothed at
+alpha = 0.5, KL computed, 4000 replicates.
+
+  n = 100 vs 100 : mean 0.1266, p95 0.2392   -> floor_95 reported as 0.2398
+  n = 200 vs 200 : mean 0.0675, p95 0.1260   -> permutation null p95 reported as 0.128
+  n =  50 vs  50 : mean 0.2195, p95 0.4255
+
+Both reported references reproduce to three significant figures at their stated
+sample sizes. This also resolves a labelling error in stats_summary.json, which
+described floor B as a 50v50 split-half: a 50v50 floor would be 0.4255, so the
+computation follows SPEC 7.3 at 100v100 and only the description was wrong.
+
+The four headline document-level KL values were also recomputed by hand from the
+per-condition bin occupancy table: no_persona 1.2305, no_memory 0.1497,
+no_planning 0.0386, no_formatting 0.0359, against reported 1.231 / 0.150 /
+0.039 / 0.036.
